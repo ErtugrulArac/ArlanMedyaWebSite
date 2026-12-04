@@ -71,6 +71,7 @@ const SPRING = 320;
 const INHERIT = /^(currentcolor|inherit)$/i;
 const INTRO_DELAY = 0.15;
 const KICK_DECAY = 0.62;
+const IDLE_FRAME_MS = 1000 / 30;
 
 const approach = (current: number, target: number, dt: number, seconds: number) =>
   current + (target - current) * (1 - Math.exp(-dt / seconds));
@@ -761,6 +762,10 @@ const TechText = ({
       raf = 0;
       const s = settingsRef.current;
       if (!s) return;
+      if (!pointer.inside && dragging < 0 && kicks.length === 0 && !introducing && now - last < IDLE_FRAME_MS) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       if (sizeDirty) {
         sizeDirty = false;
         width = Math.max(1, container.clientWidth);
@@ -955,7 +960,7 @@ const TechText = ({
         (guideAlpha > 0.005 && guideAlpha < 0.995) ||
         Math.abs(presence - (s.reveal === 'area' && active && dragging < 0 ? 1 : 0)) > 0.002 ||
         (frame.alpha > 0.01 && frame.alpha < 0.99);
-      if ((active || settling) && visible && alive) raf = requestAnimationFrame(tick);
+      if ((active || settling) && visible && alive && !document.hidden) raf = requestAnimationFrame(tick);
     };
 
     const wake = () => {
@@ -1047,6 +1052,10 @@ const TechText = ({
     }
     const schemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
     schemeQuery?.addEventListener?.('change', wake);
+    const onVisibility = () => {
+      if (!document.hidden) wake();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     if (document.fonts) document.fonts.ready.then(fontsLoaded, fontsLoaded);
 
     resize();
@@ -1058,6 +1067,7 @@ const TechText = ({
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       themeObserver.disconnect();
       schemeQuery?.removeEventListener?.('change', wake);
       container.style.cursor = '';

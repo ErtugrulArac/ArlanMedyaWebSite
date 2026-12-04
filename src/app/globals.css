@@ -262,6 +262,12 @@ em, i, cite, address, dfn, var {
 .hover-scale { transition: transform 0.2s ease; }
 .hover-scale:hover { transform: scale(1.06); }
 
+@media (max-width: 767px) {
+  .pencil-filter {
+    filter: none;
+  }
+}
+
 @media (max-width: 768px) {
   .animate-float,
   .animate-float-delayed,

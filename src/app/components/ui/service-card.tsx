@@ -58,16 +58,16 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ id, title, description, icon,
       >
         {href ? (
           <a href={href} className="block h-full no-underline">
-            <CardContent />
+            {renderContent()}
           </a>
         ) : (
-          <CardContent />
+          renderContent()
         )}
       </div>
     </motion.div>
   )
 
-  function CardContent() {
+  function renderContent() {
     return (
       <>
         {/* Glow Effect - Reduced blur */}

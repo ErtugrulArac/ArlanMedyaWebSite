@@ -309,7 +309,7 @@ const DestekSection = () => {
           <div className="lg:col-span-5 relative h-[280px] sm:h-[320px] md:h-[360px] lg:h-[400px] items-center justify-center order-3 lg:order-2 hidden md:flex">
             {/* Background Glow */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 rounded-full bg-brand-100/60 blur-3xl" />
+              <div className="w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 rounded-full scale-150" style={{ background: 'radial-gradient(closest-side, rgba(221, 231, 252, 0.6) 0%, rgba(221, 231, 252, 0.25) 50%, rgba(221, 231, 252, 0) 100%)' }} />
             </div>
 
             {/* Cards */}

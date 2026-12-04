@@ -14,11 +14,12 @@ const AnimatedBackground = () => {
 
         {/* Reduced Floating Orbs - Only 2 main orbs with CSS animation */}
         <div 
-          className="absolute top-1/4 -left-20 w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-brand-100/70 to-brand-50/40 rounded-full blur-3xl animate-float"
+          className="absolute top-1/4 -left-20 w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full animate-float"
+          style={{ background: 'radial-gradient(circle, rgba(221, 231, 252, 0.75) 0%, rgba(239, 244, 254, 0.35) 45%, rgba(239, 244, 254, 0) 70%)' }}
         ></div>
         <div 
-          className="absolute bottom-1/4 -right-20 w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-gold-100/50 to-brand-100/40 rounded-full blur-3xl animate-float-delayed"
-          style={{ animationDelay: '5s' }}
+          className="absolute bottom-1/4 -right-20 w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full animate-float-delayed"
+          style={{ animationDelay: '5s', background: 'radial-gradient(circle, rgba(245, 232, 204, 0.6) 0%, rgba(221, 231, 252, 0.3) 45%, rgba(221, 231, 252, 0) 70%)' }}
         ></div>
       </div>
     </>

@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useId } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import React, { useId, useRef } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 
 export type SketchVariant = 'web' | 'media' | 'ecommerce' | 'seo' | 'marketing' | 'software' | 'process'
 
@@ -142,6 +142,8 @@ const drawings: Record<SketchVariant, Drawing> = {
 export default function ServiceSketch({ variant }: { variant: SketchVariant }) {
   const uid = useId().replace(/:/g, '')
   const reduce = useReducedMotion()
+  const svgRef = useRef<SVGSVGElement>(null)
+  const inView = useInView(svgRef, { once: true, amount: 0.15 })
   const { strokes, shades } = drawings[variant]
 
   const drawProps = (delay = 0) =>
@@ -149,8 +151,7 @@ export default function ServiceSketch({ variant }: { variant: SketchVariant }) {
       ? {}
       : {
           initial: { pathLength: 0, opacity: 0 },
-          whileInView: { pathLength: 1, opacity: 1 },
-          viewport: { once: true, margin: '0px 0px -10% 0px' },
+          animate: inView ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
           transition: {
             pathLength: { duration: 0.9, delay, ease: 'easeInOut' as const },
             opacity: { duration: 0.01, delay },
@@ -162,13 +163,12 @@ export default function ServiceSketch({ variant }: { variant: SketchVariant }) {
       ? {}
       : {
           initial: { opacity: 0 },
-          whileInView: { opacity: 1 },
-          viewport: { once: true, margin: '0px 0px -10% 0px' },
+          animate: { opacity: inView ? 1 : 0 },
           transition: { duration: 0.6, delay },
         }
 
   return (
-    <svg viewBox="0 0 240 140" className="h-full w-full" fill="none" aria-hidden="true">
+    <svg ref={svgRef} viewBox="0 0 240 140" className="h-full w-full" fill="none" aria-hidden="true">
       <defs>
         <filter id={`${uid}-pencil`} x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="noise" />
@@ -179,7 +179,7 @@ export default function ServiceSketch({ variant }: { variant: SketchVariant }) {
         </pattern>
       </defs>
 
-      <g filter={`url(#${uid}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+      <g className="pencil-filter" filter={`url(#${uid}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
         {shades.map((shade, i) => (
           <motion.path key={`s${i}`} d={shade.d} fill={`url(#${uid}-hatch)`} stroke="none" {...fadeProps(shade.delay)} />
         ))}

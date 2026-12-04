@@ -279,7 +279,7 @@ const hairStyles = [
 // Pencil Profile Portrait
 const SketchProfile = ({ id, variant }: { id: string; variant: number }) => (
   <svg viewBox="0 0 64 64" className="h-full w-full" fill="none" aria-hidden="true">
-    <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+    <g className="pencil-filter" filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
       <motion.path
         d={hairStyles[variant % hairStyles.length]}
         fill={`url(#${id}-hatch)`}
@@ -305,7 +305,7 @@ const starPath = (x: number) =>
 
 const SketchStars = ({ id, rating }: { id: string; rating: number }) => (
   <svg viewBox="0 0 106 18" className="h-[18px] w-[106px]" fill="none" role="img" aria-label={`${rating} / 5`}>
-    <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+    <g className="pencil-filter" filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           {i < rating && (
@@ -353,7 +353,7 @@ const NoteCard = memo(({ testimonial, slot }: { testimonial: Testimonial; slot: 
         <div className="absolute left-7 top-0 bottom-0 w-px bg-brand-200" aria-hidden="true" />
 
         <svg viewBox="0 0 300 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-1.5 h-[calc(100%-12px)] w-[calc(100%-12px)]" fill="none" aria-hidden="true">
-          <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round" opacity={0.55}>
+          <g className="pencil-filter" filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round" opacity={0.55}>
             <PencilPath fit tone="soft" width={1.1} d="M3 5 C80 2 220 4 297 3 C299 120 298 280 297 397 C200 399 90 398 4 397 C2 280 3 120 3 5 Z" />
           </g>
         </svg>
@@ -381,7 +381,7 @@ const NoteCard = memo(({ testimonial, slot }: { testimonial: Testimonial; slot: 
 
         <footer className="relative mt-6 flex justify-end">
           <svg viewBox="0 0 62 22" className="h-6 w-16 shrink-0" fill="none" aria-hidden="true">
-            <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+            <g className="pencil-filter" filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
               <PencilPath
                 tone="ink"
                 width={1.2}

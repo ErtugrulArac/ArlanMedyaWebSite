@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { FileCode, ArrowRight, Phone, Terminal, GitBranch, Database, Cpu, Code2, Braces, Cloud, Server } from 'lucide-react'
 import StarButton from '../../ui/star-button'
@@ -15,13 +15,14 @@ const slogans = [
 ]
 
 // ==================== PREMIUM KOD EDİTÖR KARTI ====================
-const PremiumCodeEditor = () => {
+const PremiumCodeEditor = ({ active }: { active: boolean }) => {
   const [displayText, setDisplayText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
   const [sloganIndex, setSloganIndex] = useState(0)
   const [cursorVisible, setCursorVisible] = useState(true)
 
   useEffect(() => {
+    if (!active) return
     const current = slogans[sloganIndex]
     const timeout = setTimeout(() => {
       if (!isDeleting) {
@@ -40,12 +41,13 @@ const PremiumCodeEditor = () => {
       }
     }, isDeleting ? 35 : 80)
     return () => clearTimeout(timeout)
-  }, [displayText, isDeleting, sloganIndex])
+  }, [displayText, isDeleting, sloganIndex, active])
 
   useEffect(() => {
+    if (!active) return
     const interval = setInterval(() => setCursorVisible(v => !v), 530)
     return () => clearInterval(interval)
-  }, [])
+  }, [active])
 
   return (
     <motion.div 
@@ -64,7 +66,8 @@ const PremiumCodeEditor = () => {
             background: 'linear-gradient(135deg, #1E4FD6, #8FAEF2, #1E4FD6)',
             backgroundSize: '200% 200%',
           }}
-          animate={{ backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'] }}
+          key={active ? 'border-on' : 'border-off'}
+          animate={active ? { backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'] } : undefined}
           transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
         />
         
@@ -121,7 +124,8 @@ const PremiumCodeEditor = () => {
               <motion.div
                 className="absolute left-0 right-0 h-[16px] sm:h-[18px] md:h-[23.4px] -ml-6 sm:-ml-8 md:-ml-10 rounded"
                 style={{ top: 'calc(11 * 16px)', background: 'rgba(92, 134, 233, 0.05)', borderLeft: '2px solid #5C86E9' }}
-                animate={{ opacity: [0.5, 1, 0.5] }}
+                key={active ? 'line-on' : 'line-off'}
+                animate={active ? { opacity: [0.5, 1, 0.5] } : undefined}
                 transition={{ duration: 2, repeat: Infinity }}
               />
               
@@ -344,25 +348,31 @@ const GlowingOrb = ({
 // ==================== ANA COMPONENT ====================
 const KodKarti = () => {
   const router = useRouter()
+  const sectionRef = useRef<HTMLElement>(null)
+  const active = useInView(sectionRef, { margin: '200px 0px 200px 0px' })
 
   return (
-    <section className="relative py-16 sm:py-24 md:py-32 lg:py-32 overflow-hidden">
+    <section ref={sectionRef} className="relative py-16 sm:py-24 md:py-32 lg:py-32 overflow-hidden">
       {/* ========== BACKGROUND ELEMENTS ========== */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large Gradient Orbs */}
-        <motion.div
-          className="absolute -top-20 -left-20 sm:-left-40 w-[300px] sm:w-[500px] lg:w-[700px] h-[300px] sm:h-[500px] lg:h-[700px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(30, 79, 214, 0.07) 0%, transparent 60%)' }}
-          animate={{ scale: [1, 1.2, 1], x: [0, 30, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -bottom-20 -right-20 sm:-right-40 w-[350px] sm:w-[550px] lg:w-[800px] h-[350px] sm:h-[550px] lg:h-[800px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(183, 134, 31, 0.06) 0%, transparent 60%)' }}
-          animate={{ scale: [1, 1.15, 1], x: [0, -20, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        />
-
+        {active && (
+        <>
+          {/* Large Gradient Orbs */}
+          <motion.div
+            className="absolute -top-20 -left-20 sm:-left-40 w-[300px] sm:w-[500px] lg:w-[700px] h-[300px] sm:h-[500px] lg:h-[700px] rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(30, 79, 214, 0.07) 0%, transparent 60%)' }}
+            animate={{ scale: [1, 1.2, 1], x: [0, 30, 0] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute -bottom-20 -right-20 sm:-right-40 w-[350px] sm:w-[550px] lg:w-[800px] h-[350px] sm:h-[550px] lg:h-[800px] rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(183, 134, 31, 0.06) 0%, transparent 60%)' }}
+            animate={{ scale: [1, 1.15, 1], x: [0, -20, 0] }}
+            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          />
+  
+          </>
+        )}
         {/* Animated Grid */}
         <div className="absolute inset-0 opacity-[0.06]"
           style={{
@@ -371,41 +381,45 @@ const KodKarti = () => {
           }}
         />
 
-        {/* Floating Particles - Her ekranda görünür */}
-        {[...Array(12)].map((_, i) => (
+        {active && (
+        <>
+          {/* Floating Particles - Her ekranda görünür */}
+          {[...Array(12)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                width: i % 3 === 0 ? 6 : i % 2 === 0 ? 4 : 3,
+                height: i % 3 === 0 ? 6 : i % 2 === 0 ? 4 : 3,
+                left: `${5 + i * 8}%`,
+                top: `${10 + (i % 5) * 18}%`,
+                background: i % 2 === 0 ? '#5C86E9' : '#D19E40',
+                opacity: 0.5,
+              }}
+              animate={{
+                y: [0, -50, 0],
+                opacity: [0.3, 0.8, 0.3],
+                scale: [1, 1.5, 1],
+              }}
+              transition={{ duration: 4 + i * 0.4, repeat: Infinity, delay: i * 0.2 }}
+            />
+          ))}
+  
+          {/* Extra Decorative Lines */}
           <motion.div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: i % 3 === 0 ? 6 : i % 2 === 0 ? 4 : 3,
-              height: i % 3 === 0 ? 6 : i % 2 === 0 ? 4 : 3,
-              left: `${5 + i * 8}%`,
-              top: `${10 + (i % 5) * 18}%`,
-              background: i % 2 === 0 ? '#5C86E9' : '#D19E40',
-              opacity: 0.5,
-            }}
-            animate={{
-              y: [0, -50, 0],
-              opacity: [0.3, 0.8, 0.3],
-              scale: [1, 1.5, 1],
-            }}
-            transition={{ duration: 4 + i * 0.4, repeat: Infinity, delay: i * 0.2 }}
+            className="absolute top-1/4 left-0 w-32 sm:w-48 lg:w-64 h-px"
+            style={{ background: 'linear-gradient(90deg, transparent, rgba(30,79,214,0.25), transparent)' }}
+            animate={{ x: [-100, 200], opacity: [0, 1, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
           />
-        ))}
-
-        {/* Extra Decorative Lines */}
-        <motion.div
-          className="absolute top-1/4 left-0 w-32 sm:w-48 lg:w-64 h-px"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(30,79,214,0.25), transparent)' }}
-          animate={{ x: [-100, 200], opacity: [0, 1, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.div
-          className="absolute bottom-1/3 right-0 w-32 sm:w-48 lg:w-64 h-px"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(183,134,31,0.25), transparent)' }}
-          animate={{ x: [100, -200], opacity: [0, 1, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "linear", delay: 3 }}
-        />
+          <motion.div
+            className="absolute bottom-1/3 right-0 w-32 sm:w-48 lg:w-64 h-px"
+            style={{ background: 'linear-gradient(90deg, transparent, rgba(183,134,31,0.25), transparent)' }}
+            animate={{ x: [100, -200], opacity: [0, 1, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear", delay: 3 }}
+          />
+          </>
+        )}
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -482,55 +496,59 @@ const KodKarti = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            {/* ===== GLOW EFFECTS ===== */}
-            <GlowingOrb color="#1E4FD6" size={300} mobileSize={180} position={{ top: '10%', left: '5%' }} delay={0} duration={5} />
-            <GlowingOrb color="#B7861F" size={250} mobileSize={150} position={{ bottom: '10%', right: '5%' }} delay={1} duration={6} />
-            <GlowingOrb color="#2C4063" size={150} mobileSize={100} position={{ top: '50%', right: '15%' }} delay={2} duration={4} />
-
-            {/* ===== ORBITAL RINGS - Tüm ekranlarda ===== */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              {/* Outer Ring */}
-              <motion.div
-                className="absolute w-[280px] sm:w-[350px] md:w-[420px] lg:w-[500px] h-[280px] sm:h-[350px] md:h-[420px] lg:h-[500px] rounded-full"
-                style={{ border: '1px solid rgba(30, 79, 214, 0.14)' }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-              >
+            {active && (
+            <>
+              {/* ===== GLOW EFFECTS ===== */}
+              <GlowingOrb color="#1E4FD6" size={300} mobileSize={180} position={{ top: '10%', left: '5%' }} delay={0} duration={5} />
+              <GlowingOrb color="#B7861F" size={250} mobileSize={150} position={{ bottom: '10%', right: '5%' }} delay={1} duration={6} />
+              <GlowingOrb color="#2C4063" size={150} mobileSize={100} position={{ top: '50%', right: '15%' }} delay={2} duration={4} />
+  
+              {/* ===== ORBITAL RINGS - Tüm ekranlarda ===== */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                {/* Outer Ring */}
                 <motion.div
-                  className="absolute w-2 sm:w-3 h-2 sm:h-3 rounded-full bg-brand-600"
-                  style={{ top: '0%', left: '50%', transform: 'translate(-50%, -50%)', boxShadow: '0 0 0 4px rgba(30, 79, 214, 0.12)' }}
-                />
+                  className="absolute w-[280px] sm:w-[350px] md:w-[420px] lg:w-[500px] h-[280px] sm:h-[350px] md:h-[420px] lg:h-[500px] rounded-full"
+                  style={{ border: '1px solid rgba(30, 79, 214, 0.14)' }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+                >
+                  <motion.div
+                    className="absolute w-2 sm:w-3 h-2 sm:h-3 rounded-full bg-brand-600"
+                    style={{ top: '0%', left: '50%', transform: 'translate(-50%, -50%)', boxShadow: '0 0 0 4px rgba(30, 79, 214, 0.12)' }}
+                  />
+                  <motion.div
+                    className="absolute w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-gold-500"
+                    style={{ bottom: '20%', right: '0%', transform: 'translate(50%, 50%)' }}
+                  />
+                </motion.div>
+                
+                {/* Middle Ring */}
                 <motion.div
-                  className="absolute w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-gold-500"
-                  style={{ bottom: '20%', right: '0%', transform: 'translate(50%, 50%)' }}
-                />
-              </motion.div>
-              
-              {/* Middle Ring */}
-              <motion.div
-                className="absolute w-[220px] sm:w-[280px] md:w-[340px] lg:w-[400px] h-[220px] sm:h-[280px] md:h-[340px] lg:h-[400px] rounded-full"
-                style={{ border: '1px solid rgba(14, 23, 38, 0.08)' }}
-                animate={{ rotate: -360 }}
-                transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
-              >
+                  className="absolute w-[220px] sm:w-[280px] md:w-[340px] lg:w-[400px] h-[220px] sm:h-[280px] md:h-[340px] lg:h-[400px] rounded-full"
+                  style={{ border: '1px solid rgba(14, 23, 38, 0.08)' }}
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
+                >
+                  <motion.div
+                    className="absolute w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-navy-500"
+                    style={{ bottom: '0%', left: '50%', transform: 'translate(-50%, 50%)' }}
+                  />
+                </motion.div>
+  
+                {/* Inner Ring */}
                 <motion.div
-                  className="absolute w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-navy-500"
-                  style={{ bottom: '0%', left: '50%', transform: 'translate(-50%, 50%)' }}
+                  className="absolute w-[160px] sm:w-[200px] md:w-[260px] lg:w-[300px] h-[160px] sm:h-[200px] md:h-[260px] lg:h-[300px] rounded-full"
+                  style={{ border: '1px dashed rgba(30, 79, 214, 0.16)' }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
                 />
-              </motion.div>
-
-              {/* Inner Ring */}
-              <motion.div
-                className="absolute w-[160px] sm:w-[200px] md:w-[260px] lg:w-[300px] h-[160px] sm:h-[200px] md:h-[260px] lg:h-[300px] rounded-full"
-                style={{ border: '1px dashed rgba(30, 79, 214, 0.16)' }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
-              />
-            </div>
-
+              </div>
+  
+              </>
+            )}
             {/* ===== PREMIUM KOD KARTI ===== */}
             <div className="relative z-10 w-full max-w-[300px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[440px] px-2 sm:px-0">
-              <PremiumCodeEditor />
+              <PremiumCodeEditor active={active} />
             </div>
 
             {/* ===== FLOATING TECH ICONS - Tüm ekranlarda ===== */}
@@ -654,45 +672,49 @@ const KodKarti = () => {
               <div className="absolute bottom-0 right-0 h-full w-px bg-gradient-to-t from-gold-300 to-transparent" />
             </motion.div>
 
-            {/* Floating Plus Signs */}
-            <motion.div
-              className="absolute text-brand-300 text-xl sm:text-2xl lg:text-3xl font-thin"
-              style={{ top: '5%', left: '40%' }}
-              animate={{ rotate: [0, 90, 180, 270, 360], scale: [1, 1.2, 1] }}
-              transition={{ duration: 10, repeat: Infinity }}
-            >
-              +
-            </motion.div>
-            <motion.div
-              className="absolute text-gold-300 text-lg sm:text-xl lg:text-2xl font-thin"
-              style={{ bottom: '10%', right: '35%' }}
-              animate={{ rotate: [0, -90, -180, -270, -360], scale: [1, 1.3, 1] }}
-              transition={{ duration: 12, repeat: Infinity, delay: 1 }}
-            >
-              +
-            </motion.div>
-
-            {/* Small Dots Pattern */}
-            <div className="absolute top-8 sm:top-10 right-8 sm:right-10 grid grid-cols-3 gap-1 sm:gap-1.5 opacity-50">
-              {[...Array(9)].map((_, i) => (
-                <motion.div 
-                  key={i} 
-                  className="w-0.5 sm:w-1 h-0.5 sm:h-1 rounded-full bg-brand-500"
-                  animate={{ opacity: [0.2, 1, 0.2] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.1 }}
-                />
-              ))}
-            </div>
-            <div className="absolute bottom-8 sm:bottom-10 left-8 sm:left-10 grid grid-cols-3 gap-1 sm:gap-1.5 opacity-50">
-              {[...Array(9)].map((_, i) => (
-                <motion.div 
-                  key={i} 
-                  className="w-0.5 sm:w-1 h-0.5 sm:h-1 rounded-full bg-gold-500"
-                  animate={{ opacity: [0.2, 1, 0.2] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.15 }}
-                />
-              ))}
-            </div>
+            {active && (
+            <>
+              {/* Floating Plus Signs */}
+              <motion.div
+                className="absolute text-brand-300 text-xl sm:text-2xl lg:text-3xl font-thin"
+                style={{ top: '5%', left: '40%' }}
+                animate={{ rotate: [0, 90, 180, 270, 360], scale: [1, 1.2, 1] }}
+                transition={{ duration: 10, repeat: Infinity }}
+              >
+                +
+              </motion.div>
+              <motion.div
+                className="absolute text-gold-300 text-lg sm:text-xl lg:text-2xl font-thin"
+                style={{ bottom: '10%', right: '35%' }}
+                animate={{ rotate: [0, -90, -180, -270, -360], scale: [1, 1.3, 1] }}
+                transition={{ duration: 12, repeat: Infinity, delay: 1 }}
+              >
+                +
+              </motion.div>
+  
+              {/* Small Dots Pattern */}
+              <div className="absolute top-8 sm:top-10 right-8 sm:right-10 grid grid-cols-3 gap-1 sm:gap-1.5 opacity-50">
+                {[...Array(9)].map((_, i) => (
+                  <motion.div 
+                    key={i} 
+                    className="w-0.5 sm:w-1 h-0.5 sm:h-1 rounded-full bg-brand-500"
+                    animate={{ opacity: [0.2, 1, 0.2] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: i * 0.1 }}
+                  />
+                ))}
+              </div>
+              <div className="absolute bottom-8 sm:bottom-10 left-8 sm:left-10 grid grid-cols-3 gap-1 sm:gap-1.5 opacity-50">
+                {[...Array(9)].map((_, i) => (
+                  <motion.div 
+                    key={i} 
+                    className="w-0.5 sm:w-1 h-0.5 sm:h-1 rounded-full bg-gold-500"
+                    animate={{ opacity: [0.2, 1, 0.2] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: i * 0.15 }}
+                  />
+                ))}
+              </div>
+              </>
+            )}
           </motion.div>
         </div>
       </div>

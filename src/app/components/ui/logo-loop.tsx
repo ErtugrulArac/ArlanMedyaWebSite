@@ -157,7 +157,13 @@ const useAnimationLoop = (
       };
     }
 
+    let onScreen = true;
     const animate = (timestamp: number) => {
+      if (!onScreen || document.hidden) {
+        rafRef.current = null;
+        lastTimestampRef.current = null;
+        return;
+      }
       if (lastTimestampRef.current === null) {
         lastTimestampRef.current = timestamp;
       }
@@ -184,9 +190,20 @@ const useAnimationLoop = (
       rafRef.current = requestAnimationFrame(animate);
     };
 
+    const resume = () => {
+      if (onScreen && !document.hidden && rafRef.current === null) rafRef.current = requestAnimationFrame(animate);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      resume();
+    });
+    observer.observe(track);
+    document.addEventListener('visibilitychange', resume);
     rafRef.current = requestAnimationFrame(animate);
 
     return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', resume);
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;

@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden py-16 sm:py-20 border-t border-ink-200 bg-white">
       {/* Subtle static glow - reduced on mobile */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[200px] sm:h-[300px] bg-brand-100 rounded-full blur-[80px] sm:blur-[150px] opacity-40 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[900px] h-[300px] sm:h-[450px] rounded-full opacity-40 pointer-events-none" style={{ background: 'radial-gradient(closest-side, #DDE7FC 0%, rgba(221, 231, 252, 0.5) 45%, rgba(221, 231, 252, 0) 100%)' }} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Arlan Logo */}

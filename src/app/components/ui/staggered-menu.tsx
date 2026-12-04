@@ -468,7 +468,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           {/* Toggle Button */}
           <button
             ref={toggleBtnRef}
-            className={`sm-toggle relative inline-flex items-center gap-3 h-11 px-4 bg-white/90 backdrop-blur-md border border-ink-200 rounded-lg cursor-pointer font-semibold text-[15px] leading-none overflow-visible pointer-events-auto text-ink-900 shadow-card transition-colors duration-200`}
+            className={`sm-toggle relative inline-flex items-center gap-3 h-11 px-4 bg-white/95 border border-ink-200 rounded-lg cursor-pointer font-semibold text-[15px] leading-none overflow-visible pointer-events-auto text-ink-900 shadow-card transition-colors duration-200`}
             aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
             aria-expanded={open}
             aria-controls="staggered-menu-panel"

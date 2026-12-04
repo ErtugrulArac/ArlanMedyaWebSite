@@ -131,7 +131,7 @@ const Navbar = () => {
         <div 
           className={`flex items-center gap-4 px-8 py-3 rounded-full border transition-all duration-300 ${
             scrolled
-              ? 'bg-white/95 backdrop-blur-xl border-ink-200 shadow-[0_1px_2px_rgba(14,23,38,0.05),0_12px_32px_-12px_rgba(14,23,38,0.22)]'
+              ? 'bg-white/95 border-ink-200 shadow-[0_1px_2px_rgba(14,23,38,0.05),0_12px_32px_-12px_rgba(14,23,38,0.22)]'
               : 'bg-white/85 backdrop-blur-lg border-ink-200 shadow-card'
           }`}
         >

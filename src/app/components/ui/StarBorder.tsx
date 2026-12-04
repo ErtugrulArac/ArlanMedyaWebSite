@@ -86,6 +86,7 @@ const HOVERS: StarBorderHover[] = ['lap', 'brighten', 'reveal', 'none'];
 const BLEED = 48;
 const LAP = 0.9;
 const TAU = Math.PI * 2;
+const IDLE_FRAME_MS = 1000 / 30;
 const WHITE: Rgb = [255, 255, 255];
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -323,7 +324,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
       tip = true
     ) => {
       if (length < 0.5 || intensity <= 0) return;
-      const steps = clamp(Math.ceil(length / 2), 2, 90);
+      const steps = clamp(Math.ceil(length / 4), 2, 36);
       pointAt(shape, head, point);
       let px = point.x;
       let py = point.y;
@@ -478,6 +479,10 @@ const StarBorder = <T extends React.ElementType = 'button'>({
         applyMeasure();
       }
       if (!alive) return;
+      if (!state.hovered && !state.focused && state.lap < 0 && pulses.length === 0 && now - last < IDLE_FRAME_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
@@ -546,7 +551,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
         dust.length > 0;
       const moving = Math.abs(state.motion) > 0.05 || cruise !== 0 || state.lap >= 0;
       const showing = state.reveal > 0.002 || revealTarget > 0;
-      if (state.visible && (settling || (moving && showing) || state.hovered)) raf = requestAnimationFrame(frame);
+      if (state.visible && !document.hidden && (settling || (moving && showing) || state.hovered)) raf = requestAnimationFrame(frame);
     };
 
     const wake = () => {
@@ -597,6 +602,10 @@ const StarBorder = <T extends React.ElementType = 'button'>({
       wake();
     };
 
+    const onVisibility = () => {
+      if (!document.hidden) wake();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(root);
     const visibility = new IntersectionObserver(entries => {
@@ -616,6 +625,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
       alive = false;
       wakeRef.current = null;
       cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', onVisibility);
       resizeObserver.disconnect();
       visibility.disconnect();
       root.removeEventListener('pointerenter', onEnter);
