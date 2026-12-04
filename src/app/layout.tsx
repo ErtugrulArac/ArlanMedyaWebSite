@@ -1,36 +1,29 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, IBM_Plex_Serif, Poppins, Work_Sans } from "next/font/google";
+import { Geist_Mono, Manrope, Figtree } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/navbar";
 import AnimatedBackground from "./components/AnimatedBackground";
 import GlobalLoader from "./components/GlobalLoader";
 import { LoadingProvider } from "./context/LoadingContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const manrope = Manrope({
+  variable: "--font-heading",
+  weight: ["500", "600", "700", "800"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const figtree = Figtree({
+  variable: "--font-body",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const ibmPlexSerif = IBM_Plex_Serif({
-  variable: "--font-ibm-plex-serif",
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
-  subsets: ["latin"],
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-});
-
-const workSans = Work_Sans({
-  variable: "--font-work-sans",
   subsets: ["latin"],
 });
 
@@ -119,7 +112,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${ibmPlexSerif.variable} ${poppins.variable} ${workSans.variable} antialiased`}
+        className={`${manrope.variable} ${figtree.variable} ${geistMono.variable} antialiased`}
         style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}
         suppressHydrationWarning
       >
@@ -127,7 +120,7 @@ export default function RootLayout({
           <GlobalLoader />
           <AnimatedBackground />
           <Navbar />
-          <main className="relative z-10" style={{ fontFamily: "var(--font-ibm-plex-serif)" }}>
+          <main className="relative z-10">
             {children}
           </main>
         </LoadingProvider>

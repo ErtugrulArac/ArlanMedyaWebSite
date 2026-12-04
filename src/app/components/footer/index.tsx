@@ -23,9 +23,9 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden py-16 sm:py-20 mt-20 sm:mt-32">
+    <footer className="relative overflow-hidden py-16 sm:py-20 border-t border-ink-200 bg-white">
       {/* Subtle static glow - reduced on mobile */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[200px] sm:h-[300px] bg-[#38BDF8] rounded-full blur-[80px] sm:blur-[150px] opacity-[0.02] sm:opacity-[0.04] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[200px] sm:h-[300px] bg-brand-100 rounded-full blur-[80px] sm:blur-[150px] opacity-40 pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Arlan Logo */}
@@ -36,7 +36,7 @@ export default function Footer() {
               alt="Arlan Medya Logo"
               width={200}
               height={80}
-              className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+              className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain brightness-0"
               priority
             />
           </div>
@@ -52,7 +52,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer nofollow"
               aria-label={social.label}
-              className="text-white/50 hover:text-[#38BDF8] transition-colors duration-200"
+              className="text-ink-500 hover:text-brand-600 transition-colors duration-200"
             >
               <social.Icon className="w-6 h-6 sm:w-7 sm:h-7" />
             </a>
@@ -66,7 +66,7 @@ export default function Footer() {
               key={i}
               href={link.href}
               title={link.label}
-              className="text-white/50 text-xs sm:text-sm hover:text-white transition-colors duration-200"
+              className="text-ink-600 text-xs sm:text-sm font-medium hover:text-ink-900 transition-colors duration-200"
             >
               {link.label}
             </Link>
@@ -74,19 +74,19 @@ export default function Footer() {
         </nav>
 
         {/* Divider */}
-        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-4" />
+        <div className="h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent mb-4" />
 
         {/* Bottom Section */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-          <p className="text-white/30">
+          <p className="text-ink-500">
             © {currentYear} Arlan Medya. Tüm hakları saklıdır.
           </p>
           
           <div className="flex items-center gap-4">
-            <a href="#" title="Kullanım Şartları" className="text-white/40 hover:text-white transition-colors duration-200">
+            <a href="#" title="Kullanım Şartları" className="text-ink-500 hover:text-ink-900 transition-colors duration-200">
               Kullanım Şartları
             </a>
-            <a href="#" title="Gizlilik Politikası" className="text-white/40 hover:text-white transition-colors duration-200">
+            <a href="#" title="Gizlilik Politikası" className="text-ink-500 hover:text-ink-900 transition-colors duration-200">
               Gizlilik Politikası
             </a>
           </div>

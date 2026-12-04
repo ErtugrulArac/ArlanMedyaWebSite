@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useEffect, useState, useRef, useCallback, memo } from 'react'
+import React, { useEffect, useState, useRef, useCallback, useId, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Star, Quote, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 // Testimonial Data - 20 Müşteri Yorumu
 const testimonials = [
@@ -208,635 +208,351 @@ const testimonials = [
   }
 ]
 
-// Color variants for cards
-const colorVariants = {
-  cyan: {
-    gradient: 'from-[#38BDF8]/10 to-cyan-600/5',
-    border: 'border-[#38BDF8]/20',
-    highlight: 'bg-[#38BDF8]/20 text-[#38BDF8]',
-    star: 'text-[#38BDF8]',
-    quote: 'text-[#38BDF8]/30',
-    glow: 'rgba(56, 189, 248, 0.15)',
-    accent: '#38BDF8'
+type Testimonial = typeof testimonials[0]
+
+// Pencil Helpers
+const pencilDraw = (delay = 0, duration = 0.8) => ({
+  initial: { pathLength: 0, opacity: 0 },
+  whileInView: { pathLength: 1, opacity: 1 },
+  viewport: { once: true, margin: '0px 0px -10% 0px' },
+  transition: {
+    pathLength: { duration, delay, ease: 'easeInOut' as const },
+    opacity: { duration: 0.01, delay },
   },
-  purple: {
-    gradient: 'from-violet-500/10 to-purple-600/5',
-    border: 'border-violet-500/20',
-    highlight: 'bg-violet-500/20 text-violet-400',
-    star: 'text-violet-400',
-    quote: 'text-violet-500/30',
-    glow: 'rgba(139, 92, 246, 0.15)',
-    accent: '#8B5CF6'
-  },
-  emerald: {
-    gradient: 'from-emerald-500/10 to-green-600/5',
-    border: 'border-emerald-500/20',
-    highlight: 'bg-emerald-500/20 text-emerald-400',
-    star: 'text-emerald-400',
-    quote: 'text-emerald-500/30',
-    glow: 'rgba(16, 185, 129, 0.15)',
-    accent: '#10B981'
-  },
-  orange: {
-    gradient: 'from-orange-500/10 to-amber-600/5',
-    border: 'border-orange-500/20',
-    highlight: 'bg-orange-500/20 text-orange-400',
-    star: 'text-orange-400',
-    quote: 'text-orange-500/30',
-    glow: 'rgba(249, 115, 22, 0.15)',
-    accent: '#F97316'
-  }
+})
+
+const PencilPath = ({
+  d,
+  delay = 0,
+  tone = 'ink',
+  fit = false,
+  width = 1.5,
+}: {
+  d: string
+  delay?: number
+  tone?: 'ink' | 'brand' | 'gold' | 'soft'
+  fit?: boolean
+  width?: number
+}) => {
+  const toneClass = {
+    ink: 'stroke-ink-800',
+    brand: 'stroke-brand-600',
+    gold: 'stroke-gold-600',
+    soft: 'stroke-ink-500',
+  }[tone]
+
+  return (
+    <g className={toneClass}>
+      <motion.path d={d} strokeWidth={width} vectorEffect={fit ? 'non-scaling-stroke' : undefined} {...pencilDraw(delay)} />
+      <motion.path
+        d={d}
+        strokeWidth={width * 0.5}
+        strokeOpacity={0.35}
+        transform="translate(0.8 0.6)"
+        vectorEffect={fit ? 'non-scaling-stroke' : undefined}
+        {...pencilDraw(delay + 0.12)}
+      />
+    </g>
+  )
 }
 
-// Animated Star Rating - Memoized and optimized
-const StarRating = memo(({ rating, color }: { rating: number; color: string }) => {
-  const variant = colorVariants[color as keyof typeof colorVariants]
-  
-  return (
-    <div className="flex gap-1">
-      {[...Array(5)].map((_, i) => (
-        <Star 
-          key={i}
-          className={`w-4 h-4 ${i < rating ? variant.star : 'text-white/20'}`}
-          fill={i < rating ? variant.accent : 'transparent'}
-        />
+const PencilDefs = ({ id }: { id: string }) => (
+  <svg width="0" height="0" className="absolute" aria-hidden="true">
+    <defs>
+      <filter id={`${id}-pencil`} x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <pattern id={`${id}-hatch`} width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <line x1="0" y1="0" x2="0" y2="3.2" stroke="#364152" strokeWidth="0.8" strokeOpacity="0.6" />
+      </pattern>
+    </defs>
+  </svg>
+)
+
+const hairStyles = [
+  'M21 26 C21 18 27 14 33 14 C39 14 44 19 43 26 C38 22 30 21 21 26 Z',
+  'M20 34 C18 22 24 13 33 13 C42 13 46 22 44 34 C43 27 41 22 37 20 C31 22 25 22 22 26 C21 29 21 31 20 34 Z',
+  'M21 27 C19 23 22 19 25 18 C25 14 30 13 32 15 C34 12 39 13 40 17 C44 18 45 23 43 27 C39 23 26 23 21 27 Z',
+]
+
+// Pencil Profile Portrait
+const SketchProfile = ({ id, variant }: { id: string; variant: number }) => (
+  <svg viewBox="0 0 64 64" className="h-full w-full" fill="none" aria-hidden="true">
+    <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+      <motion.path
+        d={hairStyles[variant % hairStyles.length]}
+        fill={`url(#${id}-hatch)`}
+        stroke="none"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.7 }}
+      />
+      <PencilPath d="M32 4 C48 4 60 16 60 32 C60 48 48 60 32 60 C16 60 4 48 4 32 C4 17 15 5 30 4" tone="soft" width={1.2} />
+      <PencilPath d="M32 16 C39 16 43 21 43 28 C43 35 38 40 32 40 C26 40 21 35 21 28 C21 21 25 16 32 16 Z" delay={0.2} />
+      <PencilPath d={hairStyles[variant % hairStyles.length]} delay={0.35} width={1.1} />
+      <PencilPath d="M27 28 C27.5 27.5 28 27.5 28.5 28 M35.5 28 C36 27.5 36.5 27.5 37 28" delay={0.5} width={1.2} />
+      <PencilPath d="M28 33 C30 35 34 35 36 33" delay={0.55} width={1.2} />
+      <PencilPath d="M12 54 C14 46 22 42 27 41 C29 44 35 44 37 41 C42 42 50 46 52 54" delay={0.45} />
+      <PencilPath d="M27 41 L32 47 L37 41" tone="brand" delay={0.65} width={1.2} />
+    </g>
+  </svg>
+)
+
+const starPath = (x: number) =>
+  `M${x + 9} 1 L${x + 11.3} 6.3 L${x + 17} 6.7 L${x + 12.6} 10.4 L${x + 14} 16 L${x + 9} 13 L${x + 4} 16 L${x + 5.4} 10.4 L${x + 1} 6.7 L${x + 6.7} 6.3 Z`
+
+const SketchStars = ({ id, rating }: { id: string; rating: number }) => (
+  <svg viewBox="0 0 106 18" className="h-[18px] w-[106px]" fill="none" role="img" aria-label={`${rating} / 5`}>
+    <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          {i < rating && (
+            <motion.path
+              d={starPath(i * 22)}
+              fill="#EBD19A"
+              stroke="none"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.6 + i * 0.08 }}
+            />
+          )}
+          <PencilPath d={starPath(i * 22)} tone="gold" delay={0.4 + i * 0.08} width={1.2} />
+        </g>
       ))}
-    </div>
-  )
-})
-StarRating.displayName = 'StarRating'
+    </g>
+  </svg>
+)
 
-// Testimonial Card Component - Optimized with memo
-const TestimonialCard = memo(({ 
-  testimonial, 
-  isActive = false,
-  onClick
-}: { 
-  testimonial: typeof testimonials[0]
-  isActive?: boolean
-  onClick?: () => void
-}) => {
-  const variant = colorVariants[testimonial.color as keyof typeof colorVariants]
-  
+const tapeStyles = [
+  'bg-gold-100/80 border-gold-200/70 -rotate-3',
+  'bg-brand-100/70 border-brand-200/70 rotate-2',
+  'bg-ink-100/90 border-ink-300/60 -rotate-1',
+]
+
+const tilts = ['lg:-rotate-[1.2deg]', 'lg:rotate-[0.9deg]', 'lg:-rotate-[0.5deg]']
+
+// Note Paper Card
+const NoteCard = memo(({ testimonial, slot }: { testimonial: Testimonial; slot: number }) => {
+  const id = useId().replace(/:/g, '')
+
   return (
-    <div
-      className={`relative cursor-pointer rounded-2xl p-6 backdrop-blur-sm transition-all duration-300 will-change-transform ${
-        isActive 
-          ? `bg-gradient-to-br ${variant.gradient} ${variant.border} border-2 scale-100` 
-          : 'bg-white/5 border border-white/10 scale-95 opacity-70'
-      } ${isActive ? 'hover:scale-[1.02]' : 'hover:scale-[0.98]'}`}
-      style={{
-        boxShadow: isActive ? `0 10px 30px -10px ${variant.glow}` : 'none'
-      }}
-      onClick={onClick}
+    <article
+      className={`group relative h-full ${tilts[slot % tilts.length]} transition-transform duration-300 hover:rotate-0 hover:-translate-y-1`}
     >
-      {/* Quote Icon */}
-      <div className={`absolute top-4 right-4 ${variant.quote}`}>
-        <Quote className="w-8 h-8" />
-      </div>
+      <PencilDefs id={id} />
 
-      {/* Header */}
-      <div className="flex items-center gap-4 mb-4">
-        {/* Avatar */}
-        <div 
-          className={`relative w-14 h-14 rounded-full overflow-hidden border-2 ${variant.border}`}
-          style={{
-            background: `linear-gradient(135deg, ${variant.accent}40, ${variant.accent}20)`
-          }}
-        >
-          {/* Placeholder Avatar with Initial */}
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-xl font-bold text-white/80">
-              {testimonial.name.charAt(0)}
-            </span>
+      <div
+        className={`absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 border backdrop-blur-[1px] ${tapeStyles[testimonial.id % tapeStyles.length]}`}
+        aria-hidden="true"
+      />
+
+      <div className="sketch-paper relative flex h-full flex-col rounded-[4px] border border-ink-200 px-6 pb-6 pt-8 pl-11 shadow-card">
+        <div className="absolute left-7 top-0 bottom-0 w-px bg-brand-200" aria-hidden="true" />
+
+        <svg viewBox="0 0 300 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-1.5 h-[calc(100%-12px)] w-[calc(100%-12px)]" fill="none" aria-hidden="true">
+          <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round" opacity={0.55}>
+            <PencilPath fit tone="soft" width={1.1} d="M3 5 C80 2 220 4 297 3 C299 120 298 280 297 397 C200 399 90 398 4 397 C2 280 3 120 3 5 Z" />
+          </g>
+        </svg>
+
+        <header className="relative flex items-center gap-3.5">
+          <div className="h-16 w-16 shrink-0">
+            <SketchProfile id={id} variant={testimonial.id} />
           </div>
+          <div className="min-w-0">
+            <h3 className="font-display text-base font-bold text-ink-900">{testimonial.name}</h3>
+            <p className="text-xs leading-snug text-ink-600">
+              {testimonial.role}
+              <span className="block text-ink-500">{testimonial.company}</span>
+            </p>
+          </div>
+        </header>
+
+        <div className="relative mt-5">
+          <SketchStars id={id} rating={testimonial.rating} />
         </div>
 
-        <div>
-          <h4 className="text-white font-semibold">{testimonial.name}</h4>
-          <p className="text-white/50 text-sm">{testimonial.role} @ {testimonial.company}</p>
-        </div>
-      </div>
-
-      {/* Star Rating */}
-      {isActive && <StarRating rating={testimonial.rating} color={testimonial.color} />}
-
-      {/* Highlight Badge */}
-      <div
-        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${variant.highlight} text-sm font-medium mt-3`}
-      >
-        <Sparkles className="w-3.5 h-3.5" />
-        {testimonial.highlight}
-      </div>
-
-      {/* Testimonial Text */}
-      <div
-        className={`overflow-hidden transition-[max-height,opacity,margin-top] duration-200 ease-out ${
-          isActive ? 'opacity-100 mt-4 max-h-[520px]' : 'opacity-0 mt-0 max-h-0'
-        }`}
-        aria-hidden={!isActive}
-      >
-        <p className="text-white/70 text-sm leading-relaxed">
+        <p className="relative mt-3 flex-1 text-[15px] leading-[1.75] text-ink-800">
           &ldquo;{testimonial.text}&rdquo;
         </p>
+
+        <footer className="relative mt-6 flex justify-end">
+          <svg viewBox="0 0 62 22" className="h-6 w-16 shrink-0" fill="none" aria-hidden="true">
+            <g filter={`url(#${id}-pencil)`} strokeLinecap="round" strokeLinejoin="round">
+              <PencilPath
+                tone="ink"
+                width={1.2}
+                delay={1.05}
+                d="M2 16 C8 4 15 2 13 12 C11 20 21 6 27 8 C33 10 29 18 37 12 C45 6 49 12 60 9"
+              />
+            </g>
+          </svg>
+        </footer>
       </div>
-    </div>
+    </article>
   )
 })
-TestimonialCard.displayName = 'TestimonialCard'
+NoteCard.displayName = 'NoteCard'
+
+const usePerView = () => {
+  const [perView, setPerView] = useState(1)
+
+  useEffect(() => {
+    const lg = window.matchMedia('(min-width: 1024px)')
+    const md = window.matchMedia('(min-width: 640px)')
+    const update = () => setPerView(lg.matches ? 3 : md.matches ? 2 : 1)
+    update()
+    lg.addEventListener('change', update)
+    md.addEventListener('change', update)
+    return () => {
+      lg.removeEventListener('change', update)
+      md.removeEventListener('change', update)
+    }
+  }, [])
+
+  return perView
+}
 
 // Main Testimonials Component
 const MusteriYorumlari = () => {
-  const [activeIndex, setActiveIndex] = useState(0)
+  const perView = usePerView()
+  const [page, setPage] = useState(0)
+  const [direction, setDirection] = useState(1)
   const [isPaused, setIsPaused] = useState(false)
   const [isInView, setIsInView] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
-  const leftScrollRef = useRef<HTMLDivElement>(null)
-  const rightScrollRef = useRef<HTMLDivElement>(null)
-  
-  // Mouse drag scroll state
-  const [isDragging, setIsDragging] = useState(false)
-  const [startY, setStartY] = useState(0)
-  const [scrollTop, setScrollTop] = useState(0)
-  const [activeScrollRef, setActiveScrollRef] = useState<React.RefObject<HTMLDivElement | null> | null>(null)
-  
-  // Mouse drag handlers
-  const handleMouseDown = useCallback((e: React.MouseEvent, ref: React.RefObject<HTMLDivElement | null>) => {
-    if (!ref.current) return
-    setIsDragging(true)
-    setActiveScrollRef(ref)
-    setStartY(e.pageY - ref.current.offsetTop)
-    setScrollTop(ref.current.scrollTop)
-    ref.current.style.cursor = 'grabbing'
-  }, [])
-  
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!isDragging || !activeScrollRef?.current) return
-    e.preventDefault()
-    const y = e.pageY - activeScrollRef.current.offsetTop
-    const walk = (y - startY) * 2
-    activeScrollRef.current.scrollTop = scrollTop - walk
-  }, [isDragging, activeScrollRef, startY, scrollTop])
-  
-  const handleMouseUp = useCallback(() => {
-    setIsDragging(false)
-    if (activeScrollRef?.current) {
-      activeScrollRef.current.style.cursor = 'grab'
-    }
-    setActiveScrollRef(null)
-  }, [activeScrollRef])
-  
-  const handleMouseLeave = useCallback(() => {
-    if (isDragging) {
-      handleMouseUp()
-    }
-  }, [isDragging, handleMouseUp])
-  
-  // Auto-scroll effect
+
+  const pageCount = Math.ceil(testimonials.length / perView)
+  const current = page % pageCount
+
+  const go = useCallback((step: number) => {
+    setDirection(step)
+    setPage((prev) => (prev % pageCount + step + pageCount) % pageCount)
+  }, [pageCount])
+
+  // Auto-advance
   useEffect(() => {
     if (isPaused || !isInView) return
-    
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % testimonials.length)
-    }, 4000)
-    
+    const interval = setInterval(() => go(1), 7000)
     return () => clearInterval(interval)
-  }, [isPaused, isInView])
+  }, [isPaused, isInView, go])
 
   // Pause auto-advance when section is offscreen
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting)
-      },
-      { threshold: 0.15 }
-    )
-
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { threshold: 0.15 })
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-  }
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % testimonials.length)
-  }
-
-  const activeTestimonial = testimonials[activeIndex]
-  const activeVariant = colorVariants[activeTestimonial.color as keyof typeof colorVariants]
+  const visible = Array.from({ length: perView }, (_, i) => testimonials[(current * perView + i) % testimonials.length])
 
   return (
-    <section className="relative py-20 lg:py-28 overflow-hidden">
-      {/* Background Elements - Simplified */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Static Gradient Orbs - Removed animations */}
-        <div
-          className="absolute top-20 left-10 w-[400px] h-[400px] rounded-full opacity-10 blur-[100px]"
-          style={{ background: `radial-gradient(circle, ${activeVariant.accent}, transparent 70%)` }}
-        />
-        <div
-          className="absolute bottom-20 right-10 w-[300px] h-[300px] rounded-full opacity-8 blur-[80px]"
-          style={{ background: `radial-gradient(circle, ${activeVariant.accent}, transparent 70%)` }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-20 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
+          className="mx-auto mb-14 max-w-2xl text-center lg:mb-16"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          {/* Badge - Simplified */}
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#38BDF8]/10 border border-[#38BDF8]/25 mb-6"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-[#38BDF8]">
-              <Star className="w-4 h-4" fill="#38BDF8" />
-            </span>
-            <span className="text-[#38BDF8] text-sm font-medium">Müşteri Yorumları</span>
-          </motion.div>
-
-          <h2 className="text-4xl sm:text-5xl lg:text-5xl font-bold mb-4 ibm-plex-serif-bold">
-            <span className="text-white">Müşterilerimiz</span>{' '}
-            <span className="bg-gradient-to-r from-[#38BDF8] via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Ne Diyor?
-            </span>
+          <h2 className="font-display text-4xl font-extrabold leading-[1.12] sm:text-5xl">
+            <span className="text-ink-900">Müşterilerimiz</span>{' '}
+            <span className="text-brand-600">Ne Diyor?</span>
           </h2>
-          <p className="text-white/50 max-w-2xl mx-auto">
-            Birlikte çalıştığımız markaların başarı hikayeleri ve deneyimleri
-          </p>
+          <p className="mt-4 text-ink-600">Birlikte çalıştığımız markaların başarı hikayeleri ve deneyimleri</p>
         </motion.div>
 
-        {/* Main Content */}
-        <div 
-          className="relative"
+        {/* Notes */}
+        <div
+          ref={containerRef}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          ref={containerRef}
         >
-          {/* Desktop Layout - Horizontal Scroll with Featured Card */}
-          <div className="hidden lg:grid lg:grid-cols-12 gap-8 items-center">
-            {/* Left Side - Navigation Dots & Info - Draggable */}
-            <div 
-              ref={leftScrollRef}
-              className="col-span-2 space-y-4 cursor-grab select-none"
-              onMouseDown={(e) => handleMouseDown(e, leftScrollRef)}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseLeave}
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={`${perView}-${current}`}
+              className="grid gap-x-6 gap-y-10 pt-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8"
+              initial={{ opacity: 0, x: direction * 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction * -40 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              drag={perView === 1 ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -60) go(1)
+                else if (info.offset.x > 60) go(-1)
+              }}
             >
-              {/* Progress Indicator - Show only 5 items around active */}
-              <div className="space-y-2 py-2">
-                {(() => {
-                  const visibleIndices = []
-                  for (let i = -2; i <= 2; i++) {
-                    const idx = (activeIndex + i + testimonials.length) % testimonials.length
-                    visibleIndices.push(idx)
-                  }
-                  return visibleIndices.map((idx) => (
-                    <motion.button
-                      key={idx}
-                      className={`flex items-center gap-3 w-full group`}
-                      onClick={() => !isDragging && setActiveIndex(idx)}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <motion.div
-                        className={`h-1 rounded-full transition-all duration-500 ${
-                          idx === activeIndex 
-                            ? 'bg-gradient-to-r from-[#38BDF8] to-cyan-400 w-8' 
-                            : 'bg-white/20 w-3 group-hover:w-5 group-hover:bg-white/40'
-                        }`}
-                      />
-                      <span className={`text-xs transition-all duration-300 truncate ${
-                        idx === activeIndex ? 'text-white' : 'text-white/40 group-hover:text-white/60'
-                      }`}>
-                        {testimonials[idx].name.split(' ')[0]}
-                      </span>
-                    </motion.button>
-                  ))
-                })()}
-              </div>
+              {visible.map((testimonial, slot) => (
+                <NoteCard key={testimonial.id} testimonial={testimonial} slot={slot} />
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
-              {/* Counter */}
-              <div className="pt-4 border-t border-white/10">
-                <motion.div 
-                  className="text-4xl font-bold text-[#38BDF8]"
-                  key={activeIndex}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {String(activeIndex + 1).padStart(2, '0')}
-                </motion.div>
-                <div className="text-white/40 text-sm">/ {testimonials.length}</div>
-              </div>
-            </div>
-
-            {/* Center - Featured Card */}
-            <div className="col-span-6">
-              <AnimatePresence mode="wait">
+          {/* Navigation */}
+          <div className="mt-10 flex items-center justify-between gap-6 sm:mt-12">
+            <div className="flex flex-1 items-center gap-4">
+              <span className="font-display text-sm font-bold tabular-nums text-ink-900">
+                {String(current + 1).padStart(2, '0')}
+                <span className="font-medium text-ink-400"> / {String(pageCount).padStart(2, '0')}</span>
+              </span>
+              <div className="h-px flex-1 bg-ink-200 max-w-xs">
                 <motion.div
-                  key={activeTestimonial.id}
-                  initial={{ opacity: 0, x: 50, rotateY: -10 }}
-                  animate={{ opacity: 1, x: 0, rotateY: 0 }}
-                  exit={{ opacity: 0, x: -50, rotateY: 10 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="perspective-1000"
-                >
-                  <div 
-                    className={`relative rounded-3xl p-8 backdrop-blur-sm bg-gradient-to-br ${activeVariant.gradient} ${activeVariant.border} border-2`}
-                    style={{
-                      boxShadow: `0 30px 60px -12px ${activeVariant.glow}, 0 0 0 1px ${activeVariant.accent}20`
-                    }}
-                  >
-                    {/* Large Quote */}
-                    <Quote className={`absolute top-6 right-6 w-16 h-16 ${activeVariant.quote}`} />
-
-                    {/* Content */}
-                    <div className="relative">
-                      {/* Author Info - Simplified avatar */}
-                      <div className="flex items-center gap-4 mb-6">
-                        <div 
-                          className={`w-16 h-16 rounded-2xl overflow-hidden border-2 ${activeVariant.border}`}
-                          style={{
-                            background: `linear-gradient(135deg, ${activeVariant.accent}40, ${activeVariant.accent}10)`
-                          }}
-                        >
-                          <div className="w-full h-full flex items-center justify-center">
-                            <span className="text-2xl font-bold text-white/80">
-                              {activeTestimonial.name.charAt(0)}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div>
-                          <h3 className="text-xl font-bold text-white">{activeTestimonial.name}</h3>
-                          <p className="text-white/50">{activeTestimonial.role} @ {activeTestimonial.company}</p>
-                        </div>
-
-                        <div className="ml-auto">
-                          <StarRating rating={activeTestimonial.rating} color={activeTestimonial.color} />
-                        </div>
-                      </div>
-
-                      {/* Highlight Badge - Simplified */}
-                      <motion.div
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${activeVariant.highlight} font-semibold mb-6`}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.2 }}
-                      >
-                        <Sparkles className="w-4 h-4" />
-                        {activeTestimonial.highlight}
-                      </motion.div>
-
-                      {/* Quote Text */}
-                      <motion.p
-                        className="text-white/80 text-lg leading-relaxed"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.3 }}
-                      >
-                        &ldquo;{activeTestimonial.text}&rdquo;
-                      </motion.p>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  className="h-px bg-brand-600"
+                  animate={{ width: `${((current + 1) / pageCount) * 100}%` }}
+                  transition={{ duration: 0.4 }}
+                />
+              </div>
             </div>
 
-            {/* Right Side - Mini Cards - Virtualized scroll - Only show nearby cards */}
-            <div 
-              ref={rightScrollRef}
-              className="col-span-4 space-y-4 max-h-[450px] overflow-y-auto scrollbar-hide cursor-grab select-none pr-2"
-              onMouseDown={(e) => handleMouseDown(e, rightScrollRef)}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseLeave}
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {testimonials.map((testimonial, idx) => {
-                // Only render cards that are near the active index (within 5 items)
-                const distance = Math.abs(idx - activeIndex)
-                if (idx === activeIndex || distance > 5) return null
-                
-                return (
-                  <motion.div
-                    key={testimonial.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.03, duration: 0.2, ease: "easeOut" }}
-                    onClick={() => !isDragging && setActiveIndex(idx)}
-                    className="cursor-pointer"
-                  >
-                    <TestimonialCard 
-                      testimonial={testimonial} 
-                      isActive={false}
-                    />
-                  </motion.div>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Mobile Layout - Enhanced Responsive Design */}
-          <div className="lg:hidden">
-            {/* Featured Card with improved mobile styling */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTestimonial.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -30 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="px-2"
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Önceki yorumlar"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-700 transition-colors hover:border-ink-300 hover:text-ink-900"
               >
-                {/* Mobile Featured Card */}
-                <div 
-                  className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 backdrop-blur-sm bg-gradient-to-br ${activeVariant.gradient} ${activeVariant.border} border-2`}
-                  style={{
-                    boxShadow: `0 20px 40px -12px ${activeVariant.glow}`
-                  }}
-                >
-                  {/* Quote Icon */}
-                  <Quote className={`absolute top-4 right-4 w-10 h-10 sm:w-12 sm:h-12 ${activeVariant.quote}`} />
-
-                  {/* Author Info - Simplified for mobile */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div 
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden border-2 ${activeVariant.border}`}
-                      style={{
-                        background: `linear-gradient(135deg, ${activeVariant.accent}40, ${activeVariant.accent}10)`
-                      }}
-                    >
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-xl sm:text-2xl font-bold text-white/80">
-                          {activeTestimonial.name.charAt(0)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-base sm:text-lg font-bold text-white truncate">{activeTestimonial.name}</h3>
-                      <p className="text-white/50 text-xs sm:text-sm truncate">{activeTestimonial.role} @ {activeTestimonial.company}</p>
-                    </div>
-                  </div>
-
-                  {/* Star Rating */}
-                  <div className="mb-3">
-                    <StarRating rating={activeTestimonial.rating} color={activeTestimonial.color} />
-                  </div>
-
-                  {/* Highlight Badge */}
-                  <motion.div
-                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${activeVariant.highlight} text-xs sm:text-sm font-semibold mb-4`}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {activeTestimonial.highlight}
-                  </motion.div>
-
-                  {/* Quote Text */}
-                  <motion.p
-                    className="text-white/70 text-sm sm:text-base leading-relaxed"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    &ldquo;{activeTestimonial.text}&rdquo;
-                  </motion.p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Mobile Navigation - Improved */}
-            <div className="flex items-center justify-between mt-6 sm:mt-8 px-2">
-              {/* Progress Bar with Numbers */}
-              <div className="flex items-center flex-1 mr-4 gap-3">
-                <span className="text-white/60 text-xs font-medium min-w-[16px]">{activeIndex + 1}</span>
-                <div className="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
-                  <motion.div 
-                    className="h-full bg-gradient-to-r from-[#38BDF8] to-cyan-400 rounded-full"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${((activeIndex + 1) / testimonials.length) * 100}%` }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-                <span className="text-white/40 text-xs font-medium min-w-[16px]">{testimonials.length}</span>
-              </div>
-
-              {/* Arrows */}
-              <div className="flex gap-2 sm:gap-3">
-                <motion.button
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-all"
-                  onClick={handlePrev}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </motion.button>
-                <motion.button
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-[#38BDF8] to-cyan-600 flex items-center justify-center text-white transition-all"
-                  onClick={handleNext}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </motion.button>
-              </div>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Sonraki yorumlar"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white shadow-button transition-colors hover:bg-brand-700"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
             </div>
-
-          </div>
-
-          {/* Desktop Navigation Arrows */}
-          <div className="hidden lg:flex absolute -bottom-16 left-1/2 -translate-x-1/2 gap-4">
-            <motion.button
-              className="w-12 h-12 rounded-full bg-white/5 border border-white/20 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white transition-all"
-              onClick={handlePrev}
-              whileHover={{ scale: 1.1, x: -5 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </motion.button>
-            <motion.button
-              className="w-12 h-12 rounded-full bg-gradient-to-r from-[#38BDF8] to-cyan-600 flex items-center justify-center text-white hover:opacity-90 transition-all"
-              onClick={handleNext}
-              whileHover={{ scale: 1.1, x: 5 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <ChevronRight className="w-6 h-6" />
-            </motion.button>
           </div>
         </div>
 
         {/* Inspiring Quote Section */}
         <motion.div
-          className="mt-20 lg:mt-28 text-center max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 40 }}
+          className="mx-auto mt-20 max-w-4xl text-center lg:mt-24"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
         >
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <Quote className="w-12 h-12 mx-auto mb-6 text-[#38BDF8]/30" />
-            <p className="text-xl sm:text-2xl lg:text-3xl font-light text-white/80 leading-relaxed italic">
-              &ldquo;Dijital dönüşümünüzün  
-                <span className="text-[#38BDF8] font-medium not-italic"> bir partneri olarak </span>yanınızdayız..&rdquo;
-            </p>
-            <motion.div 
-              className="mt-8 flex items-center justify-center gap-3"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#38BDF8]/50" />
-              <span className="text-[#38BDF8] font-semibold">Arlan Medya</span>
-              <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#38BDF8]/50" />
-            </motion.div>
-          </motion.div>
+          <p className="font-display text-xl font-semibold leading-relaxed text-ink-800 sm:text-2xl lg:text-3xl">
+            &ldquo;Dijital dönüşümünüzün
+            <span className="text-brand-600"> bir partneri olarak </span>yanınızdayız..&rdquo;
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <div className="h-px w-12 bg-gradient-to-r from-transparent to-brand-300" />
+            <span className="font-semibold text-brand-600">Arlan Medya</span>
+            <div className="h-px w-12 bg-gradient-to-l from-transparent to-brand-300" />
+          </div>
         </motion.div>
       </div>
-
-      {/* Custom Scrollbar Styles */}
-      <style jsx>{`
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: rgba(255, 255, 255, 0.05);
-          border-radius: 2px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(56, 189, 248, 0.3);
-          border-radius: 2px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(56, 189, 248, 0.5);
-        }
-      `}</style>
     </section>
   )
 }

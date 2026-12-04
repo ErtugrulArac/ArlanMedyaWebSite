@@ -59,11 +59,6 @@ const DestekSection = dynamic(
   { ssr: false, loading: () => <div style={{ minHeight: 600 }} /> }
 )
 
-const YazilimProjesi = dynamic(
-  () => import('./components/yazılımprojenizmivar').then((m) => m.default),
-  { ssr: false, loading: () => <div style={{ minHeight: 600 }} /> }
-)
-
 const MusteriYorumlari = dynamic(
   () => import('./components/müşteriyorumları').then((m) => m.default),
   { ssr: false, loading: () => <div style={{ minHeight: 800 }} /> }
@@ -90,9 +85,6 @@ export default function HomeSections() {
       </LazyMount>
       <LazyMount minHeight={600}>
         <DestekSection />
-      </LazyMount>
-      <LazyMount minHeight={600}>
-        <YazilimProjesi />
       </LazyMount>
       <LazyMount minHeight={800}>
         <MusteriYorumlari />

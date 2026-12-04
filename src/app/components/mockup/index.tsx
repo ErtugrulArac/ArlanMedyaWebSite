@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { CheckCircle2, Sparkles, Smartphone, Tablet } from 'lucide-react'
+import { CheckCircle2, Award, Smartphone, Tablet } from 'lucide-react'
 
 // Phone Mockup Component
 const PhoneMockup = ({ className = "" }: { className?: string }) => {
@@ -15,12 +15,6 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* Soft Glow Behind */}
-      <div 
-        className="absolute -inset-4 -z-10 rounded-[3.5rem] opacity-60 blur-2xl"
-        style={{
-          background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.15))'
-        }}
-      />
 
       {/* Phone Frame with Hover Effect */}
       <motion.div 
@@ -32,7 +26,7 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
         <div 
           className="absolute -inset-[1px] rounded-[3rem] opacity-50"
           style={{
-            background: 'linear-gradient(135deg, #38BDF8, #A855F7)',
+            background: 'linear-gradient(135deg, #1E4FD6, #213352)',
           }}
         />
 
@@ -40,21 +34,21 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
         <div 
           className="relative w-[260px] sm:w-[280px] md:w-[300px] h-[540px] sm:h-[580px] md:h-[620px] rounded-[3rem] p-3"
           style={{
-            background: 'linear-gradient(145deg, #1a1a2e 0%, #12121f 50%, #0a0a12 100%)',
+            background: 'linear-gradient(145deg, #FFFFFF 0%, #12121f 50%, #FFFFFF 100%)',
             boxShadow: `
               0 40px 80px -20px rgba(0, 0, 0, 0.6),
               0 20px 40px -20px rgba(0, 0, 0, 0.4),
-              inset 0 1px 0 rgba(255, 255, 255, 0.1)
+              inset 0 1px 0 rgba(14, 23, 38, 0.1)
             `
           }}
         >
           {/* Dynamic Island */}
           <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20">
             <div 
-              className="w-24 h-6 bg-black rounded-full"
+              className="w-24 h-6 bg-ink-900 rounded-full"
               style={{ boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.5)' }}
             >
-              <div className="absolute right-3.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#1a1a2e]">
+              <div className="absolute right-3.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#FFFFFF]">
                 <div className="absolute inset-0.5 rounded-full bg-gradient-to-br from-[#0c4a6e] to-[#1e3a5f]" />
               </div>
             </div>
@@ -64,22 +58,22 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
           <div 
             className="relative w-full h-full rounded-[2.3rem] overflow-hidden"
             style={{
-              background: 'linear-gradient(180deg, #0F172A 0%, #1E293B 100%)',
+              background: 'linear-gradient(180deg, #FFFFFF 0%, #E3E7ED 100%)',
               boxShadow: 'inset 0 0 20px rgba(0,0,0,0.4)'
             }}
           >
             {/* Status Bar */}
             <div className="absolute top-0 left-0 right-0 h-12 flex items-center justify-between px-7 pt-2 z-10">
-              <span className="text-white/80 text-xs font-medium">9:41</span>
+              <span className="text-ink-700 text-xs font-medium">9:41</span>
               <div className="flex items-center gap-1">
                 <div className="flex gap-0.5">
-                  <div className="w-1 h-2.5 bg-white/80 rounded-sm" />
-                  <div className="w-1 h-3 bg-white/80 rounded-sm" />
-                  <div className="w-1 h-3.5 bg-white/80 rounded-sm" />
-                  <div className="w-1 h-4 bg-white/80 rounded-sm" />
+                  <div className="w-1 h-2.5 bg-ink-800 rounded-sm" />
+                  <div className="w-1 h-3 bg-ink-800 rounded-sm" />
+                  <div className="w-1 h-3.5 bg-ink-800 rounded-sm" />
+                  <div className="w-1 h-4 bg-ink-800 rounded-sm" />
                 </div>
-                <div className="ml-1 w-6 h-3 border border-white/80 rounded-sm">
-                  <div className="w-4 h-full bg-green-500 rounded-sm" />
+                <div className="ml-1 w-6 h-3 border border-ink-400 rounded-sm">
+                  <div className="w-4 h-full bg-emerald-500 rounded-sm" />
                 </div>
               </div>
             </div>
@@ -95,12 +89,12 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
                 transition={{ delay: 0.3 }}
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] flex items-center justify-center">
-                    <Sparkles size={18} className="text-white" />
+                  <div className="w-9 h-9 rounded-xl bg-brand-600 hover:bg-brand-700 flex items-center justify-center">
+                    <Award size={18} className="text-ink-900" />
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold text-sm">Arlan Medya</h4>
-                    <p className="text-white/50 text-xs">Dashboard</p>
+                    <h4 className="text-ink-900 font-semibold text-sm">Arlan Medya</h4>
+                    <p className="text-ink-600 text-xs">Dashboard</p>
                   </div>
                 </div>
               </motion.div>
@@ -109,40 +103,40 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
               <div className="grid grid-cols-2 gap-2.5 mb-3">
                 <motion.div
                   className="p-2.5 rounded-xl"
-                  style={{ background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.2)' }}
+                  style={{ background: 'rgba(30, 79, 214, 0.1)', border: '1px solid rgba(30, 79, 214, 0.2)' }}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.4 }}
                 >
-                  <p className="text-white/50 text-[9px] mb-0.5">Toplam Erişim</p>
-                  <p className="text-white font-bold text-base">2.4M</p>
-                  <p className="text-green-400 text-[9px]">↑ 24%</p>
+                  <p className="text-ink-600 text-[9px] mb-0.5">Toplam Erişim</p>
+                  <p className="text-ink-900 font-bold text-base">2.4M</p>
+                  <p className="text-emerald-700 text-[9px]">↑ 24%</p>
                 </motion.div>
                 <motion.div
                   className="p-2.5 rounded-xl"
-                  style={{ background: 'rgba(168, 85, 247, 0.1)', border: '1px solid rgba(168, 85, 247, 0.2)' }}
+                  style={{ background: 'rgba(33, 51, 82, 0.1)', border: '1px solid rgba(33, 51, 82, 0.2)' }}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.5 }}
                 >
-                  <p className="text-white/50 text-[9px] mb-0.5">Dönüşüm</p>
-                  <p className="text-white font-bold text-base">12.8%</p>
-                  <p className="text-green-400 text-[9px]">↑ 18%</p>
+                  <p className="text-ink-600 text-[9px] mb-0.5">Dönüşüm</p>
+                  <p className="text-ink-900 font-bold text-base">12.8%</p>
+                  <p className="text-emerald-700 text-[9px]">↑ 18%</p>
                 </motion.div>
               </div>
 
               {/* Chart Area */}
               <motion.div
                 className="p-3 rounded-xl mb-3"
-                style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.05)' }}
+                style={{ background: 'rgba(14, 23, 38, 0.03)', border: '1px solid rgba(14, 23, 38, 0.05)' }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.6 }}
               >
-                <p className="text-white/50 text-[9px] mb-2">Performans</p>
+                <p className="text-ink-600 text-[9px] mb-2">Performans</p>
                 <div className="flex items-end gap-1.5 h-16">
                   {[40, 65, 45, 80, 55, 90, 70].map((height, i) => (
                     <motion.div
@@ -150,7 +144,7 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
                       className="flex-1 rounded-t-sm"
                       style={{
                         height: `${height}%`,
-                        background: `linear-gradient(to top, #38BDF8, #A855F7)`
+                        background: `linear-gradient(to top, #1E4FD6, #213352)`
                       }}
                       initial={{ scaleY: 0 }}
                       whileInView={{ scaleY: 1 }}
@@ -169,25 +163,25 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.8 }}
               >
-                <p className="text-white/50 text-[9px] mb-1.5">Son Aktiviteler</p>
+                <p className="text-ink-600 text-[9px] mb-1.5">Son Aktiviteler</p>
                 {[
-                  { title: "Kampanya Başlatıldı", time: "2 dk önce", color: "#10B981" },
-                  { title: "Yeni Lead Geldi", time: "15 dk önce", color: "#38BDF8" },
-                  { title: "Rapor Hazırlandı", time: "1 saat önce", color: "#A855F7" }
+                  { title: "Kampanya Başlatıldı", time: "2 dk önce", color: "#047857" },
+                  { title: "Yeni Lead Geldi", time: "15 dk önce", color: "#1E4FD6" },
+                  { title: "Rapor Hazırlandı", time: "1 saat önce", color: "#213352" }
                 ].map((item, i) => (
                   <div
                     key={i}
                     className="flex items-center gap-2.5 p-2 rounded-lg"
-                    style={{ background: 'rgba(255, 255, 255, 0.02)' }}
+                    style={{ background: 'rgba(14, 23, 38, 0.02)' }}
                   >
                     <div 
                       className="w-1.5 h-1.5 rounded-full"
                       style={{ background: item.color }}
                     />
                     <div className="flex-1">
-                      <p className="text-white text-[10px]">{item.title}</p>
+                      <p className="text-ink-900 text-[10px]">{item.title}</p>
                     </div>
-                    <p className="text-white/40 text-[8px]">{item.time}</p>
+                    <p className="text-ink-500 text-[8px]">{item.time}</p>
                   </div>
                 ))}
               </motion.div>
@@ -197,7 +191,7 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%)'
+                background: 'linear-gradient(135deg, rgba(14, 23, 38, 0.08) 0%, transparent 50%)'
               }}
             />
           </div>
@@ -205,15 +199,15 @@ const PhoneMockup = ({ className = "" }: { className?: string }) => {
           {/* Side Buttons */}
           <div 
             className="absolute -right-1 top-28 w-1 h-10 rounded-r-sm"
-            style={{ background: 'linear-gradient(90deg, #1a1a2e, #252538)' }}
+            style={{ background: 'linear-gradient(90deg, #FFFFFF, #252538)' }}
           />
           <div 
             className="absolute -right-1 top-42 w-1 h-10 rounded-r-sm"
-            style={{ background: 'linear-gradient(90deg, #1a1a2e, #252538)' }}
+            style={{ background: 'linear-gradient(90deg, #FFFFFF, #252538)' }}
           />
           <div 
             className="absolute -left-1 top-32 w-1 h-14 rounded-l-sm"
-            style={{ background: 'linear-gradient(270deg, #1a1a2e, #252538)' }}
+            style={{ background: 'linear-gradient(270deg, #FFFFFF, #252538)' }}
           />
         </div>
       </motion.div>
@@ -232,12 +226,6 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* Soft Glow Behind */}
-      <div 
-        className="absolute -inset-6 -z-10 rounded-[2.5rem] opacity-50 blur-3xl"
-        style={{
-          background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(56, 189, 248, 0.1))'
-        }}
-      />
 
       {/* Tablet Container with Hover Effect */}
       <motion.div
@@ -249,7 +237,7 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
         <div 
           className="absolute -inset-[1px] rounded-[2rem] opacity-40"
           style={{
-            background: 'linear-gradient(135deg, #A855F7, #38BDF8)',
+            background: 'linear-gradient(135deg, #213352, #1E4FD6)',
           }}
         />
 
@@ -257,38 +245,38 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
         <div 
           className="relative w-[380px] sm:w-[440px] md:w-[500px] h-[280px] sm:h-[320px] md:h-[360px] rounded-[2rem] overflow-hidden"
           style={{
-            background: 'linear-gradient(145deg, #1a1a2e 0%, #12121f 50%, #0a0a12 100%)',
+            background: 'linear-gradient(145deg, #FFFFFF 0%, #12121f 50%, #FFFFFF 100%)',
             boxShadow: `
               0 30px 60px -15px rgba(0, 0, 0, 0.5),
               0 15px 30px -15px rgba(0, 0, 0, 0.4),
-              inset 0 1px 0 rgba(255, 255, 255, 0.1)
+              inset 0 1px 0 rgba(14, 23, 38, 0.1)
             `,
             padding: '12px'
           }}
         >
           {/* Camera */}
           <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20">
-            <div className="w-2 h-2 rounded-full bg-[#0a0a12] border border-[#2a2a3e]" />
+            <div className="w-2 h-2 rounded-full bg-[#FFFFFF] border border-[#2a2a3e]" />
           </div>
 
           {/* Screen Content */}
           <div 
             className="w-full h-full rounded-[1.5rem] overflow-hidden"
             style={{ 
-              background: 'linear-gradient(180deg, #0F172A 0%, #1E293B 100%)',
+              background: 'linear-gradient(180deg, #FFFFFF 0%, #E3E7ED 100%)',
               boxShadow: 'inset 0 0 20px rgba(0,0,0,0.3)'
             }}
           >
             {/* Browser Chrome */}
-            <div className="h-7 bg-[#1E293B] flex items-center px-3 gap-2">
+            <div className="h-7 bg-[#E3E7ED] flex items-center px-3 gap-2">
               <div className="flex gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-gold-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
               <div className="flex-1 mx-3">
-                <div className="h-4 rounded bg-white/5 flex items-center px-2">
-                  <span className="text-white/40 text-[9px]">arlanmedya.com/dashboard</span>
+                <div className="h-4 rounded bg-white flex items-center px-2">
+                  <span className="text-ink-500 text-[9px]">arlanmedya.com/dashboard</span>
                 </div>
               </div>
             </div>
@@ -299,17 +287,17 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
                 {/* Sidebar */}
                 <motion.div
                   className="w-12 rounded-lg p-1.5 flex flex-col items-center gap-2"
-                  style={{ background: 'rgba(255, 255, 255, 0.03)' }}
+                  style={{ background: 'rgba(14, 23, 38, 0.03)' }}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3 }}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] flex items-center justify-center">
-                    <Sparkles size={14} className="text-white" />
+                  <div className="w-8 h-8 rounded-lg bg-brand-600 hover:bg-brand-700 flex items-center justify-center">
+                    <Award size={14} className="text-ink-900" />
                   </div>
                   {[...Array(4)].map((_, i) => (
-                    <div key={i} className="w-6 h-6 rounded bg-white/5" />
+                    <div key={i} className="w-6 h-6 rounded bg-white" />
                   ))}
                 </motion.div>
 
@@ -324,11 +312,11 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
                     transition={{ delay: 0.4 }}
                   >
                     <div>
-                      <h3 className="text-white font-semibold text-xs">Hoş Geldiniz</h3>
-                      <p className="text-white/40 text-[8px]">İşte bugünkü özet</p>
+                      <h3 className="text-ink-900 font-semibold text-xs">Hoş Geldiniz</h3>
+                      <p className="text-ink-500 text-[8px]">İşte bugünkü özet</p>
                     </div>
-                    <div className="px-2 py-1 rounded bg-[#38BDF8]/20 border border-[#38BDF8]/30">
-                      <span className="text-[#38BDF8] text-[8px] font-medium">Rapor İndir</span>
+                    <div className="px-2 py-1 rounded bg-[#1E4FD6]/20 border border-[#1E4FD6]/30">
+                      <span className="text-[#1E4FD6] text-[8px] font-medium">Rapor İndir</span>
                     </div>
                   </motion.div>
 
@@ -343,15 +331,15 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
                       <motion.div
                         key={i}
                         className="p-1.5 rounded"
-                        style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.05)' }}
+                        style={{ background: 'rgba(14, 23, 38, 0.03)', border: '1px solid rgba(14, 23, 38, 0.05)' }}
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.5 + i * 0.08 }}
                       >
-                        <p className="text-white/40 text-[7px]">{stat.label}</p>
-                        <p className="text-white font-bold text-[10px]">{stat.value}</p>
-                        <p className="text-green-400 text-[7px]">{stat.change}</p>
+                        <p className="text-ink-500 text-[7px]">{stat.label}</p>
+                        <p className="text-ink-900 font-bold text-[10px]">{stat.value}</p>
+                        <p className="text-emerald-700 text-[7px]">{stat.change}</p>
                       </motion.div>
                     ))}
                   </div>
@@ -359,19 +347,19 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
                   {/* Chart */}
                   <motion.div
                     className="flex-1 p-2 rounded-lg"
-                    style={{ background: 'rgba(255, 255, 255, 0.02)' }}
+                    style={{ background: 'rgba(14, 23, 38, 0.02)' }}
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.7 }}
                   >
                     <div className="flex justify-between items-center mb-1.5">
-                      <p className="text-white/50 text-[8px]">Trafik Analizi</p>
+                      <p className="text-ink-600 text-[8px]">Trafik Analizi</p>
                       <div className="flex gap-1">
                         {["7G", "30G", "90G"].map((period, i) => (
                           <span 
                             key={i}
-                            className={`text-[7px] px-1.5 py-0.5 rounded ${i === 1 ? 'bg-[#38BDF8]/20 text-[#38BDF8]' : 'text-white/40'}`}
+                            className={`text-[7px] px-1.5 py-0.5 rounded ${i === 1 ? 'bg-[#1E4FD6]/20 text-[#1E4FD6]' : 'text-white/40'}`}
                           >
                             {period}
                           </span>
@@ -382,14 +370,14 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
                     <svg className="w-full h-20" viewBox="0 0 400 80">
                       <defs>
                         <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.3" />
-                          <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#1E4FD6" stopOpacity="0.3" />
+                          <stop offset="100%" stopColor="#1E4FD6" stopOpacity="0" />
                         </linearGradient>
                       </defs>
                       <motion.path
                         d="M0,60 Q50,45 100,55 T200,30 T300,40 T400,15"
                         fill="none"
-                        stroke="#38BDF8"
+                        stroke="#1E4FD6"
                         strokeWidth="2"
                         initial={{ pathLength: 0 }}
                         whileInView={{ pathLength: 1 }}
@@ -414,7 +402,7 @@ const TabletMockup = ({ className = "" }: { className?: string }) => {
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%)'
+                background: 'linear-gradient(135deg, rgba(14, 23, 38, 0.05) 0%, transparent 40%)'
               }}
             />
           </div>
@@ -443,13 +431,13 @@ const FeatureItem = ({
       transition={{ duration: 0.5, delay }}
     >
       <div className="flex-shrink-0 mt-1">
-        <div className="w-6 h-6 rounded-full bg-[#38BDF8]/20 flex items-center justify-center">
-          <CheckCircle2 size={14} className="text-[#38BDF8]" />
+        <div className="w-6 h-6 rounded-full bg-[#1E4FD6]/20 flex items-center justify-center">
+          <CheckCircle2 size={14} className="text-[#1E4FD6]" />
         </div>
       </div>
       <div>
-        <h4 className="text-white font-semibold mb-1">{title}</h4>
-        <p className="text-white/60 text-sm leading-relaxed">{description}</p>
+        <h4 className="text-ink-900 font-semibold mb-1">{title}</h4>
+        <p className="text-ink-600 text-sm leading-relaxed">{description}</p>
       </div>
     </motion.div>
   )
@@ -461,10 +449,6 @@ export default function MockupSection() {
     <section className="relative py-24 md:py-32 overflow-hidden">
       {/* Subtle Background Gradient */}
       <div className="absolute inset-0 pointer-events-none">
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full opacity-30 blur-3xl"
-          style={{ background: 'radial-gradient(ellipse, rgba(56, 189, 248, 0.08), transparent 70%)' }}
-        />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -479,20 +463,20 @@ export default function MockupSection() {
           <motion.span 
             className="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6"
             style={{ 
-              background: 'rgba(56, 189, 248, 0.1)',
-              border: '1px solid rgba(56, 189, 248, 0.2)',
-              color: '#38BDF8'
+              background: 'rgba(30, 79, 214, 0.1)',
+              border: '1px solid rgba(30, 79, 214, 0.2)',
+              color: '#1E4FD6'
             }}
           >
             Yazılım Çözümleri
           </motion.span>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold text-ink-900 mb-6">
             Kurumsal Yönetim
-            <span className="block mt-2 bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent">
+            <span className="block mt-2 text-brand-600">
               Platformunuz
             </span>
           </h2>
-          <p className="text-white/60 max-w-2xl mx-auto text-lg">
+          <p className="text-ink-600 max-w-2xl mx-auto text-lg">
             Arlan Medya'nın geliştirdiği modern yönetim panelleriniz ile işletme verileriniz tamamen kontrolde.
           </p>
         </motion.div>
@@ -512,17 +496,17 @@ export default function MockupSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] flex items-center justify-center">
-                <Smartphone size={24} className="text-white" />
+              <div className="w-12 h-12 rounded-xl bg-brand-600 hover:bg-brand-700 flex items-center justify-center">
+                <Smartphone size={24} className="text-ink-900" />
               </div>
               <div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white">Mobil Uygulama</h3>
-                <p className="text-white/50">iOS & Android</p>
+                <h3 className="text-2xl md:text-3xl font-bold text-ink-900">Mobil Uygulama</h3>
+                <p className="text-ink-600">iOS & Android</p>
               </div>
             </motion.div>
 
             <motion.p
-              className="text-white/70 text-lg mb-8 leading-relaxed"
+              className="text-ink-700 text-lg mb-8 leading-relaxed"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -566,17 +550,17 @@ export default function MockupSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#A855F7] to-[#7C3AED] flex items-center justify-center">
-                <Tablet size={24} className="text-white" />
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#213352] to-[#7C3AED] flex items-center justify-center">
+                <Tablet size={24} className="text-ink-900" />
               </div>
               <div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white">Yönetim Paneli</h3>
-                <p className="text-white/50">Tam Kontrol & İzleme</p>
+                <h3 className="text-2xl md:text-3xl font-bold text-ink-900">Yönetim Paneli</h3>
+                <p className="text-ink-600">Tam Kontrol & İzleme</p>
               </div>
             </motion.div>
 
             <motion.p
-              className="text-white/70 text-lg mb-8 leading-relaxed"
+              className="text-ink-700 text-lg mb-8 leading-relaxed"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}

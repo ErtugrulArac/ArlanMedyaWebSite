@@ -4,165 +4,81 @@ import { ArrowRight, Sparkles, Zap, Shield, Code2 } from 'lucide-react'
 // Premium 3D Logo Platform Component
 const Rotating3DCube = React.memo(() => {
   return (
-    <div className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64" style={{ perspective: '1200px' }}>
+    <div className="relative w-56 h-56 sm:w-60 sm:h-60 lg:w-72 lg:h-72">
+      {/* Background Glow Effects */}
+      <div
+        className="absolute inset-0 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(30, 79, 214, 0.10) 0%, rgba(30, 79, 214, 0) 65%)' }}
+      />
+
       {/* Outer Rotating Ring */}
       <div className="absolute inset-0 animate-spin-slow">
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            border: '2px dashed rgba(56, 189, 248, 0.3)',
-          }}
-        />
+        <div className="absolute inset-0 rounded-full border border-dashed border-brand-300" />
         {/* Orbiting Dots */}
         {[0, 90, 180, 270].map((deg, i) => (
-          <div
-            key={i}
-            className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full animate-pulse-scale"
-            style={{
-              top: '50%',
-              left: '50%',
-              background: i % 2 === 0 ? '#38BDF8' : '#A855F7',
-              boxShadow: i % 2 === 0 ? '0 0 15px #38BDF8' : '0 0 15px #A855F7',
-              transform: `rotate(${deg}deg) translateX(80px) translateY(-50%)`,
-              animationDelay: `${i * 0.3}s`
-            }}
-          />
+          <div key={i} className="absolute inset-0" style={{ transform: `rotate(${deg}deg)` }}>
+            <span
+              className={`absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full ring-4 ${
+                i % 2 === 0 ? 'bg-brand-600 ring-brand-100' : 'bg-gold-500 ring-gold-100'
+              }`}
+            />
+          </div>
         ))}
       </div>
 
-      {/* Secondary Ring - Counter Rotate */}
-      <div className="absolute inset-4 sm:inset-5 md:inset-6 animate-spin-reverse">
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            border: '1px solid rgba(168, 85, 247, 0.2)',
-          }}
-        />
-      </div>
+      {/* Secondary Ring */}
+      <div className="absolute inset-[16%] rounded-full border border-ink-200 bg-white/40" />
 
-      {/* Main 3D Platform */}
-      <div
-        className="absolute inset-6 sm:inset-8 md:inset-10 animate-cube-rotate"
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {/* Front Face - Main Logo Display */}
-        <div
-          className="absolute inset-0 flex items-center justify-center rounded-2xl sm:rounded-3xl overflow-hidden"
-          style={{
-            transform: 'translateZ(40px)',
-            background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9))',
-            border: '1px solid rgba(56, 189, 248, 0.3)',
-            boxShadow: '0 0 40px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255,255,255,0.1)',
-          }}
-        >
-          {/* Inner Glow */}
+      {/* Main Platform */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="animate-float">
           <div
-            className="absolute inset-0"
-            style={{
-              background: 'radial-gradient(circle at center, rgba(56, 189, 248, 0.1) 0%, transparent 70%)',
-            }}
-          />
-
-          {/* Logo */}
-          <img
-            src="/logolar/arlanlogonav.webp"
-            alt="Arlan Logo"
-            className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain animate-logo-glow"
-          />
-
-          {/* Corner Decorations */}
-          <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-[#38BDF8]/40 rounded-tl" />
-          <div className="absolute top-2 right-2 w-4 h-4 border-t border-r border-[#38BDF8]/40 rounded-tr" />
-          <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-[#38BDF8]/40 rounded-bl" />
-          <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-[#38BDF8]/40 rounded-br" />
-        </div>
-
-        {/* Back Face */}
-        <div
-          className="absolute inset-0 flex items-center justify-center rounded-2xl sm:rounded-3xl"
-          style={{
-            transform: 'rotateY(180deg) translateZ(40px)',
-            background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9))',
-            border: '1px solid rgba(168, 85, 247, 0.3)',
-            boxShadow: '0 0 40px rgba(168, 85, 247, 0.2)',
-          }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{
-              background: 'radial-gradient(circle at center, rgba(168, 85, 247, 0.1) 0%, transparent 70%)',
-            }}
-          />
-          <img
-            src="/logolar/arlanlogonav.webp"
-            alt="Arlan Logo"
-            className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain opacity-80"
-            style={{ filter: 'hue-rotate(60deg)' }}
-          />
+            className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-3xl bg-white border border-ink-200 flex items-center justify-center"
+            style={{ boxShadow: '0 1px 2px rgba(14, 23, 38, 0.05), 0 18px 40px -16px rgba(30, 79, 214, 0.35)' }}
+          >
+            <div className="absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_50%_30%,rgba(30,79,214,0.07),transparent_70%)]" />
+            <img
+              src="/logolar/arlanlogonav.webp"
+              alt="Arlan Logo"
+              className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain brightness-0"
+            />
+            <span className="absolute -bottom-px left-1/2 -translate-x-1/2 h-[3px] w-10 rounded-full bg-brand-600" />
+          </div>
         </div>
       </div>
 
       {/* Floating Icons Around */}
-      <div
-        className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center animate-float"
-        style={{
-          background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.1))',
-          border: '1px solid rgba(56, 189, 248, 0.3)',
-          backdropFilter: 'blur(8px)',
-        }}
-      >
-        <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#38BDF8]" />
-      </div>
-
-      <div
-        className="absolute -bottom-2 -left-2 sm:-bottom-3 sm:-left-3 w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center animate-float-delayed"
-        style={{
-          background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1))',
-          border: '1px solid rgba(168, 85, 247, 0.3)',
-          backdropFilter: 'blur(8px)',
-        }}
-      >
-        <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-[#A855F7]" />
-      </div>
-
-      <div
-        className="absolute top-1/2 -left-4 sm:-left-5 w-7 h-7 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center animate-float-horizontal"
-        style={{
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1))',
-          border: '1px solid rgba(16, 185, 129, 0.3)',
-          backdropFilter: 'blur(8px)',
-          animationDelay: '1s'
-        }}
-      >
-        <Shield className="w-3 h-3 sm:w-4 sm:h-4 text-[#10B981]" />
-      </div>
-
-      <div
-        className="absolute top-1/2 -right-4 sm:-right-5 w-7 h-7 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center animate-float-horizontal"
-        style={{
-          background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.1))',
-          border: '1px solid rgba(236, 72, 153, 0.3)',
-          backdropFilter: 'blur(8px)',
-          animationDelay: '0.8s'
-        }}
-      >
-        <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-[#EC4899]" />
-      </div>
-
-      {/* Background Glow Effects */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
+      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '85.36%', top: '14.64%' }}>
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full rounded-full animate-glow-pulse"
-          style={{
-            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 60%)',
-          }}
-        />
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center bg-white border border-brand-200 shadow-card animate-float"
+          style={{ animationDelay: '0s' }}
+        >
+          <Code2 className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-brand-600" strokeWidth={2} />
+        </div>
+      </div>
+      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '14.64%', top: '85.36%' }}>
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 rounded-full animate-glow-pulse-delayed"
-          style={{
-            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 60%)',
-          }}
-        />
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center bg-white border border-gold-200 shadow-card animate-float-delayed"
+          style={{ animationDelay: '0.6s' }}
+        >
+          <Zap className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-gold-600" strokeWidth={2} />
+        </div>
+      </div>
+      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '14.64%', top: '14.64%' }}>
+        <div
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center bg-white border border-ink-200 shadow-card animate-float-delayed"
+          style={{ animationDelay: '1.2s' }}
+        >
+          <Shield className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-navy-600" strokeWidth={2} />
+        </div>
+      </div>
+      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: '85.36%', top: '85.36%' }}>
+        <div
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center bg-white border border-brand-200 shadow-card animate-float"
+          style={{ animationDelay: '0.9s' }}
+        >
+          <Sparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-brand-600" strokeWidth={2} />
+        </div>
       </div>
     </div>
   )
@@ -194,7 +110,7 @@ const AnimatedTextLine = ({
 // Highlight Text Component
 const HighlightText = ({
   children,
-  color = "#38BDF8"
+  color = "#1E4FD6"
 }: {
   children: React.ReactNode
   color?: string
@@ -206,8 +122,8 @@ const HighlightText = ({
     >
       <span className="relative z-10">{children}</span>
       <span
-        className="absolute bottom-1 left-0 right-0 h-[3px] rounded-full animate-expand-width"
-        style={{ background: `linear-gradient(90deg, ${color}, ${color}60)` }}
+        className="absolute bottom-0 left-0 right-0 h-[3px] rounded-full animate-expand-width"
+        style={{ background: `linear-gradient(90deg, ${color}, ${color}40)` }}
       />
     </span>
   )
@@ -219,25 +135,25 @@ const contentSections = [
     title: "Teknoloji",
     highlight: "Modern Stack",
     description: "React, Node.js, TypeScript, Python, Docker ve Kubernetes gibi en güncel teknolojileri kullanıyoruz. Ölçeklenebilir, güvenilir ve bakım yapılabilir kod yazma konusunda uzmanız.",
-    color: "#38BDF8"
+    color: "#1E4FD6"
   },
   {
     title: "Kalite",
     highlight: "Garantili",
     description: "Otomatik test, code review, kontinyu entegrasyon ve devops best practices ile %99.9 uptime ve kusursuz kodlama sağlıyoruz. Hata yoktur, sadece sürprizler olur.",
-    color: "#10B981"
+    color: "#2C4063"
   },
   {
     title: "Deneyim",
     highlight: "Kanıtlanmış",
     description: "10+ yıllık yazılım geliştirme tecrübesi, 50+ başarıyla tamamlanmış proje ve memnun müşteriler. E-commerce, SaaS, kurumsal uygulamalar ve dijital yönetim sistemlerinde uzman ekip.",
-    color: "#A855F7"
+    color: "#9A6B14"
   },
   {
     title: "Destek",
-    highlight: "Süreklil",
+    highlight: "Sürekli",
     description: "Geliştirmeden sonra da yanınız olmaya devam ediyoruz. Sistem monitoring, security updates, bug fixes ve yeni feature geliştirme için 7/24 erişilebilir bir ekip.",
-    color: "#FBBF24"
+    color: "#183FAE"
   }
 ]
 
@@ -254,10 +170,7 @@ const NedenBiz = () => {
         <div
           className="absolute inset-0"
           style={{
-            background: `
-              radial-gradient(ellipse 50% 50% at 50% 0%, rgba(56, 189, 248, 0.08), transparent),
-              radial-gradient(ellipse 40% 40% at 100% 50%, rgba(168, 85, 247, 0.06), transparent)
-            `
+            background: 'radial-gradient(ellipse 50% 50% at 50% 0%, rgba(30, 79, 214, 0.05), transparent)'
           }}
         />
       </div>
@@ -266,33 +179,27 @@ const NedenBiz = () => {
         {/* Header with 3D Cube */}
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16 mb-12 sm:mb-20">
           {/* 3D Rotating Cube - Visible on all screens */}
-          <div className="flex-shrink-0 scale-75 sm:scale-75 lg:scale-100 animate-fade-in">
+          <div className="flex-shrink-0 animate-fade-in">
             <Rotating3DCube />
           </div>
 
           {/* Title Section */}
           <div className="text-center lg:text-left">
-            <AnimatedTextLine delay={0.1}>
-              <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#38BDF8] mb-3">
-                Farkımız
-              </span>
-            </AnimatedTextLine>
-
             <AnimatedTextLine delay={0.2}>
               <h2
                 id="why-us-title"
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-white leading-[1.15] mb-4 ibm-plex-serif-bold"
+                className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold text-ink-900 leading-[1.15] mb-4"
               >
                 Yazılım Projelerinizde
                 <br />
-                <span className="bg-gradient-to-r from-[#38BDF8] via-cyan-400 to-[#A855F7] bg-clip-text text-transparent">
+                <span className="text-brand-600">
                   Güvenilir Partner
                 </span>
               </h2>
             </AnimatedTextLine>
 
             <AnimatedTextLine delay={0.4}>
-              <p className="text-sm sm:text-base lg:text-lg text-white/60 max-w-lg leading-relaxed">
+              <p className="text-sm sm:text-base lg:text-lg text-ink-600 max-w-lg leading-relaxed">
                 Bizimle çalışmak, yalnızca bir hizmet almak değil; dijital dönüşüm yolculuğunuzda sizi anlayan, yön veren ve birlikte büyüyen bir stratejik ortak kazanmaktır.
               </p>
             </AnimatedTextLine>
@@ -311,34 +218,25 @@ const NedenBiz = () => {
               <div className={`lg:w-1/4 ${index % 2 === 1 ? 'lg:text-right' : ''}`}>
                 <div className="inline-flex items-center gap-2 animate-fade-in" style={{ animationDelay: '0.1s' }}>
                   <span
-                    className="text-4xl sm:text-5xl lg:text-5xl font-bold ibm-plex-serif-bold"
-                    style={{
-                      color: section.color,
-                      textShadow: `0 0 40px ${section.color}30`
-                    }}
+                    className="font-display text-4xl sm:text-5xl lg:text-5xl font-extrabold"
+                    style={{ color: section.color }}
                   >
                     0{index + 1}
                   </span>
                 </div>
-                <h3
-                  className="text-xs sm:text-sm font-semibold tracking-widest uppercase mt-1"
-                  style={{ color: `${section.color}90` }}
-                >
-                  {section.title}
-                </h3>
               </div>
 
               {/* Content */}
               <div className="lg:w-3/4">
                 <AnimatedTextLine delay={0.1}>
-                  <h4 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 leading-tight">
+                  <h3 className="font-display text-lg sm:text-xl md:text-2xl font-bold text-ink-900 mb-2 sm:mb-3 leading-tight pb-1">
                     <HighlightText color={section.color}>{section.highlight}</HighlightText>
                     {' '}Çalışma Prensibi
-                  </h4>
+                  </h3>
                 </AnimatedTextLine>
 
                 <AnimatedTextLine delay={0.2}>
-                  <p className="text-xs sm:text-sm lg:text-base text-white/60 leading-relaxed max-w-xl">
+                  <p className="text-xs sm:text-sm lg:text-base text-ink-600 leading-relaxed max-w-xl">
                     {section.description}
                   </p>
                 </AnimatedTextLine>
@@ -347,7 +245,7 @@ const NedenBiz = () => {
                 <div
                   className="mt-4 sm:mt-6 h-px max-w-xs sm:max-w-md animate-expand-width"
                   style={{
-                    background: `linear-gradient(90deg, ${section.color}30, transparent)`,
+                    background: `linear-gradient(90deg, ${section.color}55, transparent)`,
                     animationDelay: '0.4s'
                   }}
                 />
@@ -361,27 +259,27 @@ const NedenBiz = () => {
           <blockquote className="relative max-w-4xl mx-auto">
             {/* Quote Mark */}
             <span
-              className="absolute -top-8 left-1/2 -translate-x-1/2 text-8xl sm:text-9xl font-serif opacity-10 text-[#38BDF8]"
+              className="absolute -top-8 left-1/2 -translate-x-1/2 font-display text-8xl sm:text-9xl text-brand-600 opacity-10"
               aria-hidden="true"
             >
-              "
+              &ldquo;
             </span>
 
             <AnimatedTextLine delay={0.1}>
-              <p className="text-2xl sm:text-3xl md:text-4xl font-medium text-white leading-relaxed">
+              <p className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-ink-900 leading-relaxed">
                 Başarı, zamanla yoğrulan kusursuz stratejinin sakin zaferidir
-                <span className="text-[#38BDF8]"> Biz yalnızca pazarlama yapmıyor markanıza güven veren bir gelecek  </span>
+                <span className="text-brand-600"> Biz yalnızca pazarlama yapmıyor markanıza güven veren bir gelecek  </span>
                 yazıyoruz.
               </p>
             </AnimatedTextLine>
 
             <footer className="mt-8 animate-fade-in" style={{ animationDelay: '0.5s' }}>
               <div className="inline-flex items-center gap-4">
-                <div className="w-12 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                <span className="text-white/50 text-sm font-medium tracking-wide">
+                <div className="w-12 h-px bg-gradient-to-r from-transparent via-ink-300 to-transparent" />
+                <span className="text-ink-500 text-sm font-semibold tracking-wide">
                   ARLAN MEDYA EKİBİ
                 </span>
-                <div className="w-12 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                <div className="w-12 h-px bg-gradient-to-r from-transparent via-ink-300 to-transparent" />
               </div>
             </footer>
           </blockquote>
@@ -392,7 +290,7 @@ const NedenBiz = () => {
           <a
             href="/iletisim"
             title="Birlikte Çalışalım"
-            className="group inline-flex items-center gap-3 text-lg font-medium text-[#38BDF8] hover:text-white transition-all duration-300 hover:translate-x-2"
+            className="group inline-flex items-center gap-3 text-lg font-semibold text-brand-600 hover:text-brand-800 transition-colors duration-300"
           >
             <span>Birlikte çalışalım</span>
             <ArrowRight

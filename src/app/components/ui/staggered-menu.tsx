@@ -36,7 +36,7 @@ export interface StaggeredMenuProps {
 
 export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   position = 'right',
-  colors = ['#0c1a2e', '#0f2942'],
+  colors = ['#0c1a2e', '#F6F7F9'],
   items = [],
   socialItems = [],
   displaySocials = true,
@@ -44,9 +44,9 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   className,
   logoUrl,
   menuButtonColor = '#fff',
-  openMenuButtonColor = '#38BDF8',
+  openMenuButtonColor = '#1E4FD6',
   changeMenuColorOnOpen = true,
-  accentColor = '#38BDF8',
+  accentColor = '#1E4FD6',
   isFixed = false,
   closeOnClickAway = true,
   onMenuOpen,
@@ -408,7 +408,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           aria-hidden="true"
         >
           {(() => {
-            const raw = colors && colors.length ? colors.slice(0, 4) : ['#0c1a2e', '#0f2942'];
+            const raw = colors && colors.length ? colors.slice(0, 4) : ['#0c1a2e', '#F6F7F9'];
             let arr = [...raw];
             if (arr.length >= 3) {
               const mid = Math.floor(arr.length / 2);
@@ -447,7 +447,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               <img
                 src={logoUrl}
                 alt="Logo"
-                className="sm-logo-img block h-8 w-auto object-contain"
+                className="sm-logo-img block h-8 w-auto object-contain brightness-0"
                 draggable={false}
                 width={110}
                 height={24}
@@ -455,12 +455,12 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             ) : (
               <>
                 <div className="relative w-9 h-9">
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] rounded-lg opacity-75 group-hover:opacity-100 transition blur"></div>
-                  <div className="relative rounded-lg w-full h-full flex items-center justify-center bg-[#0a1628]">
-                    <span className="font-bold text-sm text-[#38BDF8]">A</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#1E4FD6] to-[#183FAE] rounded-lg opacity-75 group-hover:opacity-100 transition blur"></div>
+                  <div className="relative rounded-lg w-full h-full flex items-center justify-center bg-[#FFFFFF]">
+                    <span className="font-bold text-sm text-[#1E4FD6]">A</span>
                   </div>
                 </div>
-                <span className="hidden sm:block font-bold text-sm text-white">ARLAN</span>
+                <span className="hidden sm:block font-bold text-sm text-ink-900">ARLAN</span>
               </>
             )}
           </button>
@@ -468,7 +468,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           {/* Toggle Button */}
           <button
             ref={toggleBtnRef}
-            className={`sm-toggle relative inline-flex items-center gap-3 px-5 py-3 bg-[#0a1628]/80 backdrop-blur-md border border-[#38BDF8]/30 rounded-full cursor-pointer font-semibold text-base leading-none overflow-visible pointer-events-auto text-white shadow-[0_0_20px_rgba(56,189,248,0.15)] hover:border-[#38BDF8]/60 hover:shadow-[0_0_30px_rgba(56,189,248,0.25)] transition-all duration-300`}
+            className={`sm-toggle relative inline-flex items-center gap-3 h-11 px-4 bg-white/90 backdrop-blur-md border border-ink-200 rounded-lg cursor-pointer font-semibold text-[15px] leading-none overflow-visible pointer-events-auto text-ink-900 shadow-card transition-colors duration-200`}
             aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
             aria-expanded={open}
             aria-controls="staggered-menu-panel"
@@ -483,15 +483,15 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             >
               <span
                 ref={plusHRef}
-                className="sm-icon-line w-full h-[2px] bg-[#38BDF8] rounded-[2px] origin-center [will-change:transform]"
+                className="sm-icon-line w-full h-[2px] bg-current rounded-[2px] origin-center [will-change:transform]"
               />
               <span
                 ref={middleLineRef}
-                className="sm-icon-line w-full h-[2px] bg-[#38BDF8] rounded-[2px] origin-center [will-change:transform]"
+                className="sm-icon-line w-full h-[2px] bg-current rounded-[2px] origin-center [will-change:transform]"
               />
               <span
                 ref={plusVRef}
-                className="sm-icon-line sm-icon-line-v w-full h-[2px] bg-[#38BDF8] rounded-[2px] origin-center [will-change:transform]"
+                className="sm-icon-line sm-icon-line-v w-full h-[2px] bg-current rounded-[2px] origin-center [will-change:transform]"
               />
             </span>
 
@@ -519,8 +519,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           className="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-xl pointer-events-auto"
           style={{ 
             WebkitBackdropFilter: 'blur(20px)',
-            background: 'linear-gradient(180deg, rgba(5, 8, 22, 0.98) 0%, rgba(10, 22, 40, 0.98) 100%)',
-            borderLeft: '1px solid rgba(56, 189, 248, 0.1)'
+            background: '#FFFFFF',
+            borderLeft: '1px solid #E3E7ED'
           }}
           aria-hidden={!open}
         >
@@ -534,7 +534,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 items.map((it, idx) => (
                   <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.label + idx}>
                     <a
-                      className="sm-panel-item relative font-semibold text-[2.5rem] sm:text-[3.5rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em] poppins-semibold"
+                      className="sm-panel-item relative font-semibold text-[2.25rem] sm:text-[3rem] cursor-pointer leading-none tracking-[-1px] transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em] font-display"
                       href={it.link}
                       title={it.label}
                       aria-label={it.ariaLabel}
@@ -583,7 +583,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 ))
               ) : (
                 <li className="sm-panel-itemWrap relative overflow-hidden leading-none" aria-hidden="true">
-                  <span className="sm-panel-item relative font-semibold text-[2.5rem] sm:text-[3.5rem] cursor-pointer leading-none tracking-[-2px] uppercase transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
+                  <span className="sm-panel-item relative font-semibold text-[2.25rem] sm:text-[3rem] cursor-pointer leading-none tracking-[-1px] transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]">
                     <span className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
                       Menü
                     </span>
@@ -594,7 +594,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
             {displaySocials && socialItems && socialItems.length > 0 && (
               <div className="sm-socials mt-auto pt-8 flex flex-col gap-3" aria-label="Sosyal medya linkleri">
-                <p className="sm-socials-title m-0 text-base font-medium text-[#38BDF8]">Sosyal Medya</p>
+                <p className="sm-socials-title m-0">Sosyal Medya</p>
                 <ul
                   className="sm-socials-list list-none m-0 p-0 flex flex-row items-center gap-4 flex-wrap"
                   role="list"
@@ -625,8 +625,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: flex; align-items: center; user-select: none; }
 .sm-scope .sm-logo-img { display: block; height: 32px; width: auto; object-fit: contain; }
-.sm-scope .sm-toggle { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; border: none; cursor: pointer; color: #fff; font-weight: 500; line-height: 1; overflow: visible; }
-.sm-scope .sm-toggle:focus-visible { outline: 2px solid #38BDF8; outline-offset: 4px; border-radius: 4px; }
+.sm-scope .sm-toggle { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; border: none; cursor: pointer; color: #0E1726; font-weight: 600; line-height: 1; overflow: visible; }
+.sm-scope .sm-toggle:focus-visible { outline: 2px solid #1E4FD6; outline-offset: 4px; border-radius: 4px; }
 .sm-scope .sm-toggle-textWrap { position: relative; margin-right: 0.5em; display: inline-block; height: 1em; overflow: hidden; white-space: nowrap; }
 .sm-scope .sm-toggle-textInner { display: flex; flex-direction: column; line-height: 1; }
 .sm-scope .sm-toggle-line { display: block; height: 1em; line-height: 1; }
@@ -634,27 +634,27 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
 .sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(280px, 45vw, 480px); height: 100%; display: flex; flex-direction: column; padding: 6em 2em 2em 2em; overflow-y: auto; z-index: 10; }
-.sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; border-left: none; border-right: 1px solid rgba(56, 189, 248, 0.1); }
+.sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; border-left: none; border-right: 1px solid #E3E7ED; }
 .sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(280px, 45vw, 480px); pointer-events: none; z-index: 5; }
 .sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }
 .sm-scope .sm-prelayer { position: absolute; top: 0; right: 0; height: 100%; width: 100%; transform: translateX(0); }
 .sm-scope .sm-panel-inner { flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
 .sm-scope .sm-socials { margin-top: auto; padding-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.sm-scope .sm-socials-title { margin: 0; font-size: 1rem; font-weight: 500; color: #38BDF8; }
+.sm-scope .sm-socials-title { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7789; }
 .sm-scope .sm-socials-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.sm-scope .sm-socials-list .sm-socials-link { opacity: 1; transition: opacity 0.3s ease; color: rgba(255,255,255,0.7); }
+.sm-scope .sm-socials-list .sm-socials-link { opacity: 1; transition: opacity 0.3s ease; color: #364152; }
 .sm-scope .sm-socials-list:hover .sm-socials-link:not(:hover) { opacity: 0.35; }
 .sm-scope .sm-socials-list:focus-within .sm-socials-link:not(:focus-visible) { opacity: 0.35; }
 .sm-scope .sm-socials-list .sm-socials-link:hover,
-.sm-scope .sm-socials-list .sm-socials-link:focus-visible { opacity: 1; color: #38BDF8; }
-.sm-scope .sm-socials-link:focus-visible { outline: 2px solid #38BDF8; outline-offset: 3px; }
+.sm-scope .sm-socials-list .sm-socials-link:focus-visible { opacity: 1; color: #1E4FD6; }
+.sm-scope .sm-socials-link:focus-visible { outline: 2px solid #1E4FD6; outline-offset: 3px; }
 .sm-scope .sm-socials-link { font-size: 1.1rem; font-weight: 500; text-decoration: none; position: relative; padding: 2px 0; display: inline-block; transition: color 0.3s ease, opacity 0.3s ease; }
 .sm-scope .sm-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.sm-scope .sm-panel-item { position: relative; color: rgba(255,255,255,0.9); font-weight: 600; cursor: pointer; line-height: 1; letter-spacing: -2px; text-transform: uppercase; transition: color 0.25s; display: inline-block; text-decoration: none; padding-right: 1.4em; }
+.sm-scope .sm-panel-item { position: relative; color: #0E1726; font-weight: 700; cursor: pointer; line-height: 1.05; letter-spacing: -1px; transition: color 0.25s; display: inline-block; text-decoration: none; padding-right: 1.4em; }
 .sm-scope .sm-panel-itemLabel { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
-.sm-scope .sm-panel-item:hover { color: #38BDF8; }
+.sm-scope .sm-panel-item:hover { color: #1E4FD6; }
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
-.sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.1em; right: 0; font-size: 18px; font-weight: 500; color: #38BDF8; letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
+.sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.1em; right: 0; font-size: 14px; font-weight: 600; color: #1E4FD6; letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
 @media (max-width: 768px) { 
   .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; } 
   .sm-scope .sm-prelayers { width: 100%; }

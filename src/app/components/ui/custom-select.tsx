@@ -106,21 +106,21 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       <button
         type="button"
         onClick={toggleOpen}
-        className="w-full px-4 py-3.5 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-[#38BDF8]/40 focus:bg-white/[0.05] transition-all duration-300 text-left flex items-center justify-between group hover:border-white/[0.12]"
+        className="w-full px-4 py-3.5 bg-white border border-ink-200 rounded-xl text-ink-900 text-sm focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 transition-all duration-300 text-left flex items-center justify-between group hover:border-ink-300"
       >
         <div className="flex items-center gap-3 flex-1 min-w-0">
           {icon && (
-            <span className="text-white/20 group-focus:text-[#38BDF8] transition-colors flex-shrink-0">
+            <span className="text-ink-400 group-focus:text-brand-600 transition-colors flex-shrink-0">
               {icon}
             </span>
           )}
-          <span className={`truncate ${selectedOption ? 'text-white' : 'text-white/50'}`}>
+          <span className={`truncate ${selectedOption ? 'text-ink-900' : 'text-ink-600'}`}>
             {selectedOption ? selectedOption.label : placeholder}
           </span>
         </div>
         <ChevronDown 
-          className={`w-4 h-4 text-white/30 transition-all duration-200 flex-shrink-0 ${
-            isOpen ? 'rotate-180 text-[#38BDF8]' : 'group-hover:text-white/50'
+          className={`w-4 h-4 text-ink-400 transition-all duration-200 flex-shrink-0 ${
+            isOpen ? 'rotate-180 text-brand-600' : 'group-hover:text-ink-600'
           }`} 
         />
       </button>
@@ -133,18 +133,18 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.12, ease: 'easeOut' }}
-            className="absolute top-full left-0 right-0 mt-2 bg-[#0a1628] border border-white/[0.08] rounded-xl shadow-2xl shadow-black/40 backdrop-blur-xl z-50 overflow-hidden"
+            className="absolute top-full left-0 right-0 mt-2 bg-white border border-ink-200 rounded-xl shadow-card-hover z-50 overflow-hidden"
           >
             {/* Search Input */}
             {shouldShowSearch && (
-              <div className="p-3 border-b border-white/[0.05]">
+              <div className="p-3 border-b border-ink-200">
                 <input
                   ref={inputRef}
                   type="text"
                   placeholder="Ara..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-3 py-2 bg-white/[0.03] border border-white/[0.06] rounded-lg text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#38BDF8]/40 transition-colors"
+                  className="w-full px-3 py-2 bg-white border border-ink-200 rounded-lg text-ink-900 text-sm placeholder:text-ink-400 focus:outline-none focus:border-brand-500 transition-colors"
                 />
               </div>
             )}
@@ -157,25 +157,25 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                     key={option.value}
                     type="button"
                     onClick={() => handleSelect(option.value)}
-                    className={`w-full px-4 py-3 text-left flex items-center justify-between group transition-all duration-150 hover:bg-white/[0.03] ${
-                      value === option.value ? 'bg-[#38BDF8]/10 text-[#38BDF8]' : 'text-white/80 hover:text-white'
+                    className={`w-full px-4 py-3 text-left flex items-center justify-between group transition-all duration-150 hover:bg-ink-50 ${
+                      value === option.value ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-ink-50 hover:text-ink-900'
                     }`}
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       {option.icon && (
-                        <span className={`flex-shrink-0 ${value === option.value ? 'text-[#38BDF8]' : 'text-white/20'}`}>
+                        <span className={`flex-shrink-0 ${value === option.value ? 'text-brand-600' : 'text-ink-400'}`}>
                           {option.icon}
                         </span>
                       )}
                       <span className="truncate text-sm">{option.label}</span>
                     </div>
                     {value === option.value && (
-                      <Check className="w-4 h-4 text-[#38BDF8] flex-shrink-0" />
+                      <Check className="w-4 h-4 text-brand-600 flex-shrink-0" />
                     )}
                   </button>
                 ))
               ) : (
-                <div className="px-4 py-6 text-center text-white/40 text-sm">
+                <div className="px-4 py-6 text-center text-ink-500 text-sm">
                   Sonuç bulunamadı
                 </div>
               )}
@@ -187,7 +187,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       <style jsx>{`
         .custom-scrollbar {
           scrollbar-width: thin;
-          scrollbar-color: rgba(56, 189, 248, 0.2) transparent;
+          scrollbar-color: rgba(30, 79, 214, 0.2) transparent;
         }
         .custom-scrollbar::-webkit-scrollbar {
           width: 6px;
@@ -196,11 +196,11 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           background: transparent;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background-color: rgba(56, 189, 248, 0.2);
+          background-color: rgba(30, 79, 214, 0.2);
           border-radius: 3px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background-color: rgba(56, 189, 248, 0.3);
+          background-color: rgba(30, 79, 214, 0.3);
         }
       `}</style>
     </div>

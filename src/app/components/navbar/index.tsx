@@ -5,6 +5,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import StaggeredMenu from '../ui/staggered-menu'
+import StarButton from '../ui/star-button'
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
@@ -78,12 +79,12 @@ const Navbar = () => {
     <>
       {/* Client-Side Fake Loader (matching loading.tsx design) */}
       {showLoader && (
-        <div className="fixed inset-0 bg-[#050816] flex items-center justify-center z-[9999]">
+        <div className="fixed inset-0 bg-ink-50 flex items-center justify-center z-[9999]">
           {/* Background gradient */}
           <div className="absolute inset-0 overflow-hidden">
             <div 
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 blur-[100px]"
-              style={{ background: 'radial-gradient(circle, #38BDF8 0%, transparent 70%)' }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-40 blur-[100px]"
+              style={{ background: 'radial-gradient(circle, #BCCFF8 0%, transparent 70%)' }}
             />
           </div>
 
@@ -92,19 +93,19 @@ const Navbar = () => {
             {/* Logo spinner */}
             <div className="relative w-24 h-24">
               {/* Outer ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-[#38BDF8]/20" />
+              <div className="absolute inset-0 rounded-full border-2 border-ink-200" />
               
               {/* Spinning ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#38BDF8] animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-brand-600 animate-spin" />
               
               {/* Logo */}
-              <div className="absolute inset-2 rounded-full bg-[#38BDF8]/5 flex items-center justify-center">
+              <div className="absolute inset-2 rounded-full bg-white flex items-center justify-center">
                 <Image 
                   src="/logolar/arlanlogonav.webp" 
                   alt="Arlan Medya" 
                   width={56} 
                   height={56}
-                  className="object-contain"
+                  className="object-contain brightness-0"
                   priority
                 />
               </div>
@@ -112,9 +113,9 @@ const Navbar = () => {
 
             {/* Loading dots */}
             <div className="flex gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-[#38BDF8] animate-bounce" style={{ animationDelay: '0ms' }} />
-              <div className="w-2 h-2 rounded-full bg-[#38BDF8] animate-bounce" style={{ animationDelay: '150ms' }} />
-              <div className="w-2 h-2 rounded-full bg-[#38BDF8] animate-bounce" style={{ animationDelay: '300ms' }} />
+              <div className="w-2 h-2 rounded-full bg-brand-600 animate-bounce" style={{ animationDelay: '0ms' }} />
+              <div className="w-2 h-2 rounded-full bg-brand-600 animate-bounce" style={{ animationDelay: '150ms' }} />
+              <div className="w-2 h-2 rounded-full bg-brand-600 animate-bounce" style={{ animationDelay: '300ms' }} />
             </div>
           </div>
         </div>
@@ -130,8 +131,8 @@ const Navbar = () => {
         <div 
           className={`flex items-center gap-4 px-8 py-3 rounded-full border transition-all duration-300 ${
             scrolled
-              ? 'bg-[#050816]/95 backdrop-blur-xl border-white/20 shadow-xl shadow-black/30'
-              : 'bg-[#0a1628]/80 backdrop-blur-lg border-white/15 shadow-lg shadow-black/20'
+              ? 'bg-white/95 backdrop-blur-xl border-ink-200 shadow-[0_1px_2px_rgba(14,23,38,0.05),0_12px_32px_-12px_rgba(14,23,38,0.22)]'
+              : 'bg-white/85 backdrop-blur-lg border-ink-200 shadow-card'
           }`}
         >
           {/* Logo */}
@@ -144,13 +145,13 @@ const Navbar = () => {
               alt="Arlan Medya Logo" 
               width={40}
               height={40}
-              className="h-10 w-auto object-contain"
+              className="h-10 w-auto object-contain brightness-0"
               priority
             />
           </button>
 
           {/* Divider */}
-          <div className="w-px h-5 bg-white/15" />
+          <div className="w-px h-5 bg-ink-200" />
 
           {/* Desktop Menu Links */}
           <nav className="flex items-center">
@@ -160,31 +161,24 @@ const Navbar = () => {
                 data-nav-link={item.link}
                 title={item.label}
                 onClick={() => handleNavigation(item.link)}
-                className="relative px-4 py-2 text-sm font-medium text-white/70 hover:text-white transition-colors group poppins-medium"
+                className="relative px-4 py-2 text-sm font-medium text-ink-600 hover:text-ink-900 transition-colors group"
               >
                 <span className="relative z-10">{item.label}</span>
-                <span className="absolute inset-0 rounded-lg bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="absolute inset-0 rounded-lg bg-ink-100 opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
             ))}
           </nav>
 
           {/* Divider */}
-          <div className="w-px h-5 bg-white/15" />
+          <div className="w-px h-5 bg-ink-200" />
 
           {/* CTA Button */}
-          <motion.a
-            href="/iletisim"
-            title="Teklif Al"
-            className="relative inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] rounded-lg text-[#050816] font-semibold text-sm overflow-hidden group shrink-0 poppins-semibold"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <span className="relative z-10">Teklif Al</span>
-            <svg className="w-4 h-4 relative z-10 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <StarButton variant="primary" size="md" radius={8} className="h-10! px-5! text-sm! shrink-0" href="/iletisim" title="Teklif Al">
+            Teklif Al
+            <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-            <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
-          </motion.a>
+          </StarButton>
         </div>
       </motion.header>
 
@@ -196,11 +190,11 @@ const Navbar = () => {
           socialItems={socialItems}
           displaySocials={true}
           displayItemNumbering={true}
-          menuButtonColor="#ffffff"
-          openMenuButtonColor="#38BDF8"
+          menuButtonColor="#0E1726"
+          openMenuButtonColor="#0E1726"
           changeMenuColorOnOpen={true}
-          colors={['#050816', '#0a1628', '#0f2942']}
-          accentColor="#38BDF8"
+          colors={['#DDE7FC', '#EFF4FE']}
+          accentColor="#1E4FD6"
           isFixed={false}
           logoUrl="/logolar/arlanlogonav.webp"
         />

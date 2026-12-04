@@ -9,9 +9,9 @@ import {
   Palette, 
   Rocket, 
   BarChart3,
-  CheckCircle2,
   ArrowRight
 } from 'lucide-react'
+import StarButton from '../ui/star-button'
 
 // Process Step Data
 const processSteps = [
@@ -20,45 +20,40 @@ const processSteps = [
     title: "Keşif & Gereksinimler",
     description: "Projenizin hedeflerini, işletme gereksinimlerini ve teknik özellikleri detaylı olarak analiz ediyoruz. Tarafınızdan beklentileri tam olarak anladığımızdan emin oluyoruz.",
     icon: Search,
-    color: "#38BDF8",
-    gradient: "from-cyan-500 to-blue-500",
-    features: ["Proje Tanımı", "İş Gereksinimleri", "Teknik Analiz", "Kapsam Belirleme"]
+    color: "#1E4FD6",
+    gradient: "from-brand-600 to-brand-400",
   },
   {
     id: 2,
     title: "Mimari & Planlama",
     description: "Teknoloji stack'i seçiyoruz, sistem mimarisini tasarlıyoruz, veritabanı şemasını oluşturuyoruz ve geliştirme yol haritasını hazırlıyoruz.",
     icon: Lightbulb,
-    color: "#FBBF24",
-    gradient: "from-amber-500 to-orange-500",
-    features: ["Sistem Mimarisi", "Teknoloji Seçimi", "Veritabanı Tasarımı", "Zaman Planlaması"]
+    color: "#B7861F",
+    gradient: "from-gold-500 to-gold-300",
   },
   {
     id: 3,
     title: "Geliştirme & Kodlama",
     description: "Profesyonel geliştiricilerimiz en iyi uygulamaları izleyerek, test edilebilir ve ölçeklenebilir kod yazıyoruz. Code review sürecini katı şekilde takip ediyoruz.",
     icon: Palette,
-    color: "#A855F7",
-    gradient: "from-purple-500 to-pink-500",
-    features: ["Frontend Geliştirme", "Backend Geliştirme", "Code Review", "Dokumentasyon"]
+    color: "#2C4063",
+    gradient: "from-navy-600 to-navy-400",
   },
   {
     id: 4,
     title: "Test & Kalite Kontrol",
     description: "Birim testler, entegrasyon testleri ve sistem testlerini yapıyoruz. Performans, güvenlik ve uyumluluğu kapsamlı şekilde test ediyoruz.",
     icon: Rocket,
-    color: "#10B981",
-    gradient: "from-emerald-500 to-teal-500",
-    features: ["Otomatik Testler", "Performans Testi", "Güvenlik Testi", "Hata Taşıma"]
+    color: "#183FAE",
+    gradient: "from-brand-700 to-navy-400",
   },
   {
     id: 5,
     title: "Dağıtım & Destek",
     description: "Yayına geçişten sonra da yanınızdayız; sitenizin veya sisteminizin güvenli, güncel ve sorunsuz çalışmasını sağlıyoruz.",
     icon: BarChart3,
-    color: "#EC4899",
-    gradient: "from-pink-500 to-rose-500",
-    features: ["Dağıtım Yönetimi", "CI/CD Setup", "Monitoring", "24/7 Destek"]
+    color: "#3E5479",
+    gradient: "from-navy-500 to-brand-400",
   }
 ]
 
@@ -67,7 +62,7 @@ const ConnectionLine = ({ index, isInView }: { index: number, isInView: boolean 
   return (
     <div className="absolute left-1/2 transform -translate-x-1/2 hidden lg:block" style={{ top: '64px', width: '2px', height: 'calc(100% + 80px)', zIndex: -1 }}>
       <motion.div
-        className="w-full h-full bg-gradient-to-b from-[#38BDF8] to-transparent"
+        className="w-full h-full bg-gradient-to-b from-brand-300 to-transparent"
         initial={{ scaleY: 0 }}
         animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
         transition={{ duration: 1.2, delay: index * 0.1, ease: "easeOut" }}
@@ -120,8 +115,9 @@ const ProcessStepCard = ({
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border-2"
               style={{ 
                 borderColor: step.color,
-                background: `linear-gradient(135deg, ${step.color}20, ${step.color}05)`,
-                boxShadow: `0 0 12px ${step.color}20`
+                background: `linear-gradient(135deg, ${step.color}14, #FFFFFF)`,
+                backgroundColor: '#FFFFFF',
+                boxShadow: `0 4px 10px -4px ${step.color}40`
               }}
             >
               <span 
@@ -152,13 +148,13 @@ const ProcessStepCard = ({
           <motion.div
             className="group relative p-3 sm:p-4 rounded-lg overflow-hidden"
             style={{
-              background: 'rgba(15, 23, 42, 0.6)',
-              backdropFilter: 'blur(12px)',
-              border: '1px solid rgba(56, 189, 248, 0.08)',
+              background: '#FFFFFF',
+              border: '1px solid #E3E7ED',
+              boxShadow: '0 1px 2px rgba(14, 23, 38, 0.04), 0 4px 12px -6px rgba(14, 23, 38, 0.08)',
             }}
             whileHover={{ 
-              boxShadow: `0 8px 20px ${step.color}10`,
-              borderColor: `${step.color}20`
+              boxShadow: `0 12px 24px -12px ${step.color}40`,
+              borderColor: `${step.color}40`
             }}
             transition={{ duration: 0.3 }}
           >
@@ -189,36 +185,15 @@ const ProcessStepCard = ({
                   strokeWidth={1.5}
                 />
               </motion.div>
-              <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
+              <h3 className="font-display text-base sm:text-lg font-bold text-ink-900 leading-tight">
                 {step.title}
               </h3>
             </div>
 
             {/* Description */}
-            <p className="relative text-white/60 leading-relaxed mb-3 text-xs sm:text-sm line-clamp-2">
+            <p className="relative text-ink-600 leading-relaxed text-xs sm:text-sm">
               {step.description}
             </p>
-
-            {/* Features - Compact on mobile */}
-            <div className="relative flex flex-wrap gap-1">
-              {step.features.slice(0, 3).map((feature, featureIndex) => (
-                <motion.span
-                  key={feature}
-                  className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium whitespace-nowrap"
-                  style={{
-                    background: `${step.color}10`,
-                    border: `1px solid ${step.color}15`,
-                    color: step.color
-                  }}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-                  transition={{ delay: index * 0.1 + featureIndex * 0.05 + 0.2 }}
-                >
-                  <CheckCircle2 size={8} />
-                  {feature}
-                </motion.span>
-              ))}
-            </div>
           </motion.div>
         </div>
       </div>
@@ -238,7 +213,7 @@ const ProcessStepCard = ({
             {/* Outer Glow */}
             <motion.div
               className="absolute inset-0 rounded-full blur-xl"
-              style={{ backgroundColor: `${step.color}40` }}
+              style={{ backgroundColor: `${step.color}22` }}
               animate={{ 
                 scale: [1, 1.3, 1],
                 opacity: [0.5, 0.8, 0.5]
@@ -251,8 +226,9 @@ const ProcessStepCard = ({
               className="relative w-16 h-16 rounded-full flex items-center justify-center border-2"
               style={{ 
                 borderColor: step.color,
-                background: `linear-gradient(135deg, ${step.color}20, ${step.color}05)`,
-                boxShadow: `0 0 30px ${step.color}30`
+                background: `linear-gradient(135deg, ${step.color}14, #FFFFFF)`,
+                backgroundColor: '#FFFFFF',
+                boxShadow: `0 10px 24px -10px ${step.color}66, 0 0 0 6px #FFFFFF`
               }}
             >
               <span 
@@ -270,14 +246,14 @@ const ProcessStepCard = ({
           <motion.div
             className="group relative p-6 xl:p-8 rounded-2xl overflow-hidden"
             style={{
-              background: 'rgba(15, 23, 42, 0.6)',
-              backdropFilter: 'blur(20px)',
-              border: '1px solid rgba(56, 189, 248, 0.1)',
+              background: '#FFFFFF',
+              border: '1px solid #E3E7ED',
+              boxShadow: '0 1px 2px rgba(14, 23, 38, 0.04), 0 8px 24px -12px rgba(14, 23, 38, 0.12)',
             }}
             whileHover={{ 
               y: -5,
-              boxShadow: `0 20px 40px ${step.color}15`,
-              borderColor: `${step.color}30`
+              boxShadow: `0 24px 40px -20px ${step.color}55`,
+              borderColor: `${step.color}40`
             }}
             transition={{ duration: 0.3 }}
           >
@@ -311,40 +287,15 @@ const ProcessStepCard = ({
                   strokeWidth={1.5}
                 />
               </motion.div>
-              <h3 className="text-xl xl:text-2xl font-bold text-white">
+              <h3 className="font-display text-xl xl:text-2xl font-bold text-ink-900">
                 {step.title}
               </h3>
             </div>
 
             {/* Description */}
-            <p className="text-white/70 leading-relaxed mb-6 text-sm xl:text-base">
+            <p className="text-ink-600 leading-relaxed text-sm xl:text-base">
               {step.description}
             </p>
-
-            {/* Features List */}
-            <div className={`flex flex-wrap gap-2 ${isEven ? 'justify-end' : 'justify-start'}`}>
-              {step.features.map((feature, featureIndex) => (
-                <motion.span
-                  key={feature}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium"
-                  style={{
-                    background: `${step.color}10`,
-                    border: `1px solid ${step.color}20`,
-                    color: step.color
-                  }}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                  transition={{ delay: index * 0.15 + featureIndex * 0.1 + 0.3 }}
-                  whileHover={{ 
-                    scale: 1.05,
-                    background: `${step.color}20`
-                  }}
-                >
-                  <CheckCircle2 size={12} />
-                  {feature}
-                </motion.span>
-              ))}
-            </div>
           </motion.div>
         </div>
 
@@ -382,25 +333,25 @@ const NasilCalisiyoruz = () => {
         <motion.div
           className="absolute top-1/4 -left-32 w-96 h-96 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(30, 79, 214, 0.07) 0%, transparent 70%)',
             y: backgroundY
           }}
         />
         <motion.div
           className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(183, 134, 31, 0.06) 0%, transparent 70%)',
             y: backgroundY
           }}
         />
         
         {/* Grid Pattern */}
         <div 
-          className="absolute inset-0 opacity-[0.02]"
+          className="absolute inset-0 opacity-[0.5]"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+              linear-gradient(rgba(14,23,38,0.03) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(14,23,38,0.03) 1px, transparent 1px)
             `,
             backgroundSize: '60px 60px'
           }}
@@ -416,24 +367,13 @@ const NasilCalisiyoruz = () => {
           animate={isTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Kicker - Simplified */}
-          <motion.div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38BDF8]/10 border border-[#38BDF8]/20 mb-4"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isTitleInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-            transition={{ delay: 0.1 }}
-          >
-            <span className="text-sm">🚀</span>
-            <span className="text-xs sm:text-sm font-medium text-[#38BDF8]">Sürecimiz</span>
-          </motion.div>
-
           {/* Main Title */}
           <h2 
             id="process-title"
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold ibm-plex-serif-bold"
+            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold"
           >
-            <span className="text-white">Yazılım Geliştirme </span>
-            <span className="bg-gradient-to-r from-[#38BDF8] via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="text-ink-900">Yazılım Geliştirme </span>
+            <span className="text-brand-600">
               Sürecimiz
             </span>
           </h2>
@@ -446,7 +386,7 @@ const NasilCalisiyoruz = () => {
             <motion.div
               className="w-full h-full"
               style={{
-                background: 'linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.3) 10%, rgba(56, 189, 248, 0.3) 90%, transparent)'
+                background: 'linear-gradient(to bottom, transparent, rgba(30, 79, 214, 0.25) 10%, rgba(30, 79, 214, 0.25) 90%, transparent)'
               }}
               initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
@@ -478,26 +418,20 @@ const NasilCalisiyoruz = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <div className="inline-flex flex-col sm:flex-row items-center gap-4">
-            <p className="text-white/60 text-sm sm:text-base">
+            <p className="text-ink-600 text-sm sm:text-base">
               Projenizi konuşmaya hazır mısınız?
             </p>
-            <motion.button
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-[#0F172A] bg-gradient-to-r from-[#38BDF8] to-cyan-400"
-              style={{
-                boxShadow: '0 4px 20px rgba(56, 189, 248, 0.3)'
-              }}
-              whileHover={{ 
-                scale: 1.05, 
-                boxShadow: '0 8px 30px rgba(56, 189, 248, 0.4)' 
-              }}
-              whileTap={{ scale: 0.98 }}
+            <StarButton
+              variant="primary"
+              size="md"
+              radius={24}
               onClick={() => {
                 router.push('/iletisim')
               }}
             >
-              <span>Ücretsiz Danışmanlık</span>
+              Ücretsiz Danışmanlık
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </motion.button>
+            </StarButton>
           </div>
         </motion.div>
       </div>
